@@ -104,7 +104,7 @@
                 results.hidden = false;
                 results.textContent = 'Searching…';
                 try {
-                    const index = await import('/pagefind/pagefind.js');
+                    const index = await import('/pagefind/pagefind.js?v=1.6.0');
                     const response = await index.search(query);
                     const hits = await Promise.all(response.results.slice(0, short.matches ? 3 : 4).map(hit => hit.data()));
                     if (current !== revision) return;
@@ -120,7 +120,7 @@
                         link.href = hit.url;
                         link.textContent = hit.meta.title;
                         const source = document.createElement('small');
-                        source.textContent = hit.meta.source || '';
+                        source.textContent = [hit.meta.attribution, hit.meta.source].filter(Boolean).join(' · ');
                         link.append(source);
                         results.append(link);
                     }

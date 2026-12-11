@@ -32,7 +32,8 @@
         edition.className = 'source';
         edition.id = title.id + '-source';
         link.setAttribute('aria-describedby', edition.id);
-        edition.textContent = hit.meta.edition || hit.meta.source;
+        edition.textContent = [hit.meta.attribution, hit.meta.edition || hit.meta.source]
+            .filter(Boolean).join(' · ');
         const snippet = document.createElement('p');
         // Indexed text is the title, prayer, then the short source label.
         const words = hit.content.trim().split(/\s+/);
@@ -94,7 +95,7 @@
         }
         status.textContent = 'Searching…';
         try {
-            const index = await import('/pagefind/pagefind.js');
+            const index = await import('/pagefind/pagefind.js?v=1.6.0');
             const options = filter.value ? {filters: {collection: filter.value}} : {};
             const response = await index.search(q, options);
             if (current !== token) return;

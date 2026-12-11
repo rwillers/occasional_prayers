@@ -1,6 +1,6 @@
 PELICAN_PYTHON ?= .venv-pelican/bin/python
 PYTHON_BOOTSTRAP ?= python3
-PAGEFIND_CMD ?= npx --yes pagefind
+PAGEFIND_CMD ?= npx --yes pagefind@1.6.0
 PAGEFIND_EXCLUDE_SELECTORS ?= header,footer,\#pronouns,.tags,script,style
 
 all: build
@@ -40,6 +40,10 @@ build-pagefind-smoke:
 build-pelican-search:
 	$(MAKE) build-pelican
 	$(MAKE) build-pagefind
+	$(MAKE) test-search
+
+test-search:
+	node --test tests/search.test.mjs
 
 test:
 	$(PELICAN_PYTHON) -m pytest -q tests
