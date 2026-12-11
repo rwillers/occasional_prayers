@@ -22,20 +22,46 @@
 
 {% block body %}
     {% set url_prefix = SITEURL.rstrip('/') if SITEURL else '' %}
-    {% set sections = page.section_links if page.section_links is defined else [] %}
-
-    <p>{{ page.metadata.get("tagline", "") }}</p>
-
-    <h2>Prayers</h2>
-
-    <ul>
-        {% for item in sections %}
-            <li>
-                <a href="{{ url_prefix }}/{{ item.url | replace('index.html', '') }}">{{ item.title }}</a>
-                {% if item.metadata.get("attribution") %}
-                    <small><em>{{ item.metadata.get("attribution") }}</em></small>
-                {% endif %}
-            </li>
-        {% endfor %}
-    </ul>
+    <div class="directory">
+        <section class="intro">
+            <h1>Find a prayer</h1>
+            <p>Collects and prayers from the <em>Book of Common Prayer</em>,<br> the Anglican tradition, and the broader Church.</p>
+            {% include 'finder.html' %}
+            <div id="today" hidden>
+                <div id="observance" hidden></div>
+                <div class="daily-links">
+                    <a id="collect">Collect of the Day</a>
+                    <a id="season"><svg viewBox="0 0 20 24" aria-hidden="true"><path d="M6 21V10h8v11M3 21h14M10 8C5 7 9 4 10 1c1 3 5 6 0 7Z"/></svg><span></span></a>
+                </div>
+                <div id="also-today"></div>
+                <details id="related-day" hidden>
+                    <summary>More prayers for today</summary>
+                    <div id="day-list"></div>
+                </details>
+            </div>
+            <script id="calendar-links" type="application/json">{{ page.calendar_links|tojson }}</script>
+            <script type="module" src="{{ url_prefix }}/js/today.js"></script>
+        </section>
+        <div class="rule" aria-hidden="true"><svg viewBox="0 0 60 20" fill="currentColor"><path d="M30 1 35 10 30 19 25 10ZM21 10Q13 -1 1 10Q13 6 21 10M39 10Q47 21 59 10Q47 14 39 10M21 10Q13 21 1 10Q13 14 21 10M39 10Q47 -1 59 10Q47 6 39 10"/></svg></div>
+        <section id="occasions">
+            <div class="section-title">
+                <h2>Browse by occasion</h2>
+                <a href="{{ url_prefix }}/tag/">All occasions <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+            </div>
+            <div class="topics">
+                {% for label, tag in [
+                    ('Healing and Sickness','Rites of Healing'), ('Family and Personal Life',''),
+                    ('Death and Bereavement','Death, the Departed, and the Communion of Saints'), ('Thanksgivings',''),
+                    ('The Church',''), ('Those in Need',''), ('Personal Devotion',''), ('The World',''),
+                    ('The Church Year','The Church’s Year'), ('Intercessory Prayers','')] %}
+                    <a href="{{ url_prefix }}/tag/{{ (tag or label)|urlencode }}/">{{ label }}<svg aria-hidden="true" viewBox="0 0 20 20"><path d="m7 4 6 6-6 6"/></svg></a>
+                {% endfor %}
+            </div>
+        </section>
+        <section id="collections">
+            <h2>Browse by collection</h2>
+            {% with sections=page.section_links, level=3 %}{% include "books.html" %}{% endwith %}
+        </section>
+        <section id="recent" hidden><h2>Recently viewed</h2><div class="topics"></div><button>Clear history</button></section>
+    </div>
 {% endblock %}

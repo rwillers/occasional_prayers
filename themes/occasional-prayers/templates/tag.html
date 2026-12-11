@@ -1,17 +1,20 @@
 {% extends "base.html" %}
-
 {% block body %}
-    {% set url_prefix = SITEURL.rstrip('/') if SITEURL else '' %}
-    {% set tag_links = page.all_tag_links if page.all_tag_links is defined else [] %}
-
-    <h2>{{ page.title }}</h2>
-    <p>{{ page.metadata.get("tagline", "") }}</p>
-
-    <ul>
-        {% for tag in tag_links if tag.name and (tag.name | trim) != "[]" %}
-            <li>
-                <a href="{{ url_prefix }}/tag/{{ tag.segment }}/">{{ tag.name }}</a>
-            </li>
+    {% set tags = page.all_tag_links | default([]) %}
+    {% set calendar = ['Advent','Christmas','Epiphany','Lent','Holy Week','Easter','Ascension','Pentecost','Trinity Season','Other Feasts','Commons of Commemoration','The Church’s Year'] %}
+    {% set personal = ['Family and Personal Life','Family and Personal Life (Throughout the Day)','Family Prayer','Personal Devotion','Devotional Prayers','Rites of Healing','Rites of Healing (Prayers for Use by a Sick Person)','Those in Need','Death, the Departed, and the Communion of Saints','Burial of the Dead'] %}
+    {% set community = ['The Church','Prayer for Mission','Creation','Social Order','The World','The Nation','The Nation (Specific to Canada)','The Nation (Specific to the United States or Mexico)'] %}
+    <div class="directory">
+        <h1>All occasions</h1>
+        {% for heading, names in [('Personal and family life', personal), ('The Church Year', calendar), ('Church and society', community), ('Worship and other occasions', [])] %}
+            <section>
+                <h2>{{ heading }}</h2>
+                <div class="topics">
+                    {% for tag in tags if tag.name and tag.name != '[]' and (tag.name in names or (not names and tag.name not in personal + calendar + community)) %}
+                        <a href="{{ url_prefix }}/tag/{{ tag.segment }}/">{{ tag.name }}</a>
+                    {% endfor %}
+                </div>
+            </section>
         {% endfor %}
-    </ul>
+    </div>
 {% endblock %}

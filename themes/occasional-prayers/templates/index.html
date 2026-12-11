@@ -1,20 +1,35 @@
 {% extends "base.html" %}
-
 {% block body %}
-    {% set url_prefix = SITEURL.rstrip('/') if SITEURL else '' %}
-    {% set items = page.section_children if page.section_children is defined else [] %}
-
-    <h2>{{ page.title }}</h2>
-    <p>{{ page.metadata.get("tagline", "") }}</p>
-
-    <ul>
-        {% for item in items %}
-            <li>
-                <a href="{{ url_prefix }}/{{ item.url | replace('index.html', '') }}">{{ item.title }}</a>
-                {% if item.metadata.get("attribution") %}
-                    <small><em>{{ item.metadata.get("attribution") }}</em></small>
-                {% endif %}
-            </li>
+{% set parts = page.title.split(' — ') %}
+<div class="catalog collection-index">
+    <a class="back" href="{{ url_prefix }}/collections/">All collections</a>
+    <h1>{{ parts[-1] }}</h1>
+    {% if parts|length > 1 %}<div class="imprint">{{ parts[0] }}</div>{% endif %}
+    {% if page.metadata.get('tagline') %}<p class="note">{{ page.metadata.tagline }}</p>{% endif %}
+    {% set groups = page.groups|default([]) %}
+    <div class="listing-bar">
+        <span>{{ page.section_children|default([])|length }} prayers</span>
+        {% if groups|length > 1 %}
+        <select aria-label="Jump to section" onchange="if(this.value) location.hash=this.value">
+            <option value="">Jump to section</option>
+            {% for name, rows in groups %}
+            <option value="section-{{ loop.index }}">{{ name }} ({{ rows[0].metadata.source_order }})</option>
+            {% endfor %}
+        </select>
+        {% endif %}
+    </div>
+    {% for name, rows in groups %}
+    <section id="section-{{ loop.index }}">
+        {% if name %}<h2>{{ name }}</h2>{% endif %}
+        {% for item in rows %}
+        <a class="entry" href="{{ url_prefix }}/{{ item.url }}">
+            <span class="number">{{ item.metadata.source_order }}</span>
+            <span>{{ item.title.removeprefix(name ~ ' — ') if name else item.title }}
+            {% if item.metadata.get('attribution') %}<em>{{ item.metadata.attribution }}</em>{% endif %}</span>
+            <svg aria-hidden="true"><use href="#arrow"/></svg>
+        </a>
         {% endfor %}
-    </ul>
+    </section>
+    {% endfor %}
+</div>
 {% endblock %}

@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block body %}
+<div class="directory library">
+    <h1>Collections</h1>
+    {% with level=2 %}{% include "books.html" %}{% endwith %}
+</div>
+{% endblock %}

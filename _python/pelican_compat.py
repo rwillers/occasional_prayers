@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 import ast
+import re
+from itertools import groupby
 from collections import defaultdict
 from pathlib import Path, PurePosixPath
 from typing import Any
@@ -11,6 +13,8 @@ from pelican import signals
 from pelican.contents import Page
 from pelican.generators import Generator, PagesGenerator
 import yaml
+
+from calendar_links import calendar_links
 
 SUPPORTED_LAYOUTS = {"home", "index", "page", "search", "tag"}
 _FRONT_MATTER_CACHE: dict[str, dict[str, Any]] = {}
@@ -210,6 +214,35 @@ def set_template_from_layout(content: Any) -> None:
     content.template = _layout_value(content)
 
 
+def _add_neighbors(items: list[Page], topic: str = "") -> None:
+    for i, item in enumerate(items):
+        if not hasattr(item, "neighbors"):
+            item.neighbors = {}
+        item.neighbors[topic] = [
+            _public_url(items[j]) if 0 <= j < len(items) else None
+            for j in (i - 1, i + 1)
+        ]
+
+
+def _sections(key: str, items: list[Page]) -> list[tuple[str, list[Page]]]:
+    """Keep source order even when a topic occurs more than once."""
+    if len(items) < 30:
+        return [("", items)]
+
+    def heading(item: Page) -> str:
+        if key.startswith("parish-"):
+            return re.sub(r" \(\d+\)$", "", item.title.split(" — ")[0])
+        return (item.compat_tags or ["Other prayers"])[0]
+
+    groups = [(name, list(rows)) for name, rows in groupby(items, heading)]
+    if len(groups) > len(items) / 3:
+        groups = [
+            (f"Prayers {i + 1}–{min(i + 25, len(items))}", items[i : i + 25])
+            for i in range(0, len(items), 25)
+        ]
+    return groups
+
+
 def attach_compat_context(generators: list[Any]) -> None:
     pages: list[Page] = []
     for generator in generators:
@@ -256,6 +289,8 @@ def attach_compat_context(generators: list[Any]) -> None:
         index_page = section_index_pages.get(section)
         if index_page is not None:
             index_page.section_children = children
+            index_page.groups = _sections(section, children)
+            _add_neighbors(children)
 
     section_sources: dict[str, dict[str, str]] = {}
     for section, index_page in section_index_pages.items():
@@ -330,6 +365,7 @@ def attach_compat_context(generators: list[Any]) -> None:
     if not section_links:
         section_links = sorted(section_index_pages.values(), key=_sort_key)
     home_page.section_links = section_links
+    home_page.calendar_links = calendar_links(pages)
 
 
 class CompatTagPagesGenerator(Generator):
@@ -353,6 +389,7 @@ class CompatTagPagesGenerator(Generator):
         tag_pages: list[dict[str, Any]] = []
         for tag_name in sorted(tag_to_pages, key=str.casefold):
             tagged_pages = sorted(tag_to_pages[tag_name], key=_sort_key)
+            _add_neighbors(tagged_pages, tag_name)
             segment = _tag_path_segment(tag_name)
             tag_pages.append(
                 {
@@ -366,6 +403,18 @@ class CompatTagPagesGenerator(Generator):
         self.tag_pages = tag_pages
 
     def generate_output(self, writer: Any) -> None:
+        home = next(
+            (p for p in self.context["pages"] if _layout_value(p) == "home"), None
+        )
+        if home:
+            writer.write_file(
+                "collections/index.html",
+                self.get_template("collections"),
+                self.context,
+                relative_urls=self.settings["RELATIVE_URLS"],
+                url="collections/",
+                sections=home.section_links,
+            )
         template = self.get_template("tag_detail")
         for tag_page in self.tag_pages:
             writer.write_file(

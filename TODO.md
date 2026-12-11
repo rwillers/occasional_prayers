@@ -5,5 +5,12 @@ Active items:
 - Add 1979 additional prayers (as referenced in the Prayers and Thanksgivings section?: http://justus.anglican.org/resources/bcp/pray&tnx.pdf).
 - Add 1928 collects (http://justus.anglican.org/resources/bcp/1789/Readings1789&1892A.htm).
 
+## Future site improvements
+
+- [ ] **Saved prayers** (high priority) — Add a bookmark control beside Copy and Share. Store saved prayers on the device without an account and show a Saved Prayers section on the home page when it has entries.
+- [ ] **Offline access** (high priority) — Make prayers available without a connection and refresh stored copies when the device reconnects.
+- [ ] **Editorial notes** (medium priority) — Explain the calendar conventions, language modernization, and source abbreviations on the About page.
+- [ ] **Calendar browsing** (medium priority) — Let readers choose a date to find its collect, observances, and related prayers when preparing services.
+
 Reference:
 - Migration history and cutover artifacts are maintained under `migration/`.

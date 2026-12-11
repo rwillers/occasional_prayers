@@ -1,0 +1,53 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {calendarFor} from '../js/calendar.js';
+
+const on = iso => calendarFor(new Date(iso + 'T12:00:00'));
+
+test('Christmas, Epiphany and Advent across calendar years', () => {
+    for (const [day, id] of Object.entries({
+        '2026-11-22':84, '2026-11-28':84, '2026-11-29':1, '2026-12-11':2,
+        '2026-12-16':115, '2026-12-24':5, '2026-12-25':6, '2026-12-29':7,
+        '2027-01-01':90, '2027-01-03':9, '2027-01-06':10, '2027-01-10':11,
+        '2027-01-31':20, '2027-02-07':21, '2027-02-10':22
+    })) assert.equal(on(day).collect, id, day);
+});
+
+test('Holy Week, Easter, Ascension, Pentecost and dated weekday propers', () => {
+    for (const [day, id] of Object.entries({
+        '2026-02-18':22, '2026-02-25':115, '2026-03-25':96, '2026-03-29':28,
+        '2026-04-02':32, '2026-04-03':33, '2026-04-04':34, '2026-04-05':37,
+        '2026-04-06':39, '2026-04-11':44, '2026-04-12':45, '2026-05-11':117,
+        '2026-05-14':50, '2026-05-16':50, '2026-05-17':51, '2026-05-24':52,
+        '2026-05-25':57, '2026-05-27':115, '2026-05-31':54, '2026-06-01':58,
+        '2026-09-16':115, '2026-11-01':114, '2026-11-02':81
+    })) assert.equal(on(day).collect, id, day);
+});
+
+test('collisions retain the nominal feast without transferring it', () => {
+    assert.deepEqual(on('2027-03-25').observed, [32,96]);
+    assert.deepEqual(on('2026-05-31').observed, [54,99]);
+    assert.deepEqual(on('2024-04-08').observed, []);
+});
+
+test('every dated ACNA holy day agrees with its source title', () => {
+    for (let id=85; id<=114; id++) {
+        const text = readFileSync(new URL('../acna2019collects/'+id+'.md', import.meta.url), 'utf8');
+        const date = text.match(/^title: .*\(([A-Za-z]+ \d+)\)/m)[1];
+        assert(calendarFor(new Date(date + ', 2026 12:00')).observed.includes(id),date);
+    }
+});
+
+test('400-year sweep produces valid weekly and daily IDs, including leap days', () => {
+    const ids = new Set();
+    for (let year=2000; year<2400; year++) {
+        for (let d=new Date(year,0,1,12); d.getFullYear()===year; d.setDate(d.getDate()+1)) {
+            const {weekly,collect} = calendarFor(d);
+            assert(Number.isInteger(weekly) && weekly>=1 && weekly<=84 && weekly!==80);
+            assert(collect && collect<=117);
+            ids.add(collect);
+        }
+    }
+    for (const id of ids) readFileSync(new URL('../acna2019collects/'+id+'.md', import.meta.url));
+});

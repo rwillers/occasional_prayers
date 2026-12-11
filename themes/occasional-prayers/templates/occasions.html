@@ -1,0 +1,52 @@
+{# Each occasion has an introduction and links to existing subject headings. #}
+{% set year = 'The Church’s Year' %}
+{% set family = 'Family and Personal Life' %}
+{% set daily = family ~ ' (Throughout the Day)' %}
+{% set worship = 'At Times of Prayer and Worship' %}
+{% set healing = 'Rites of Healing' %}
+{% set sick = healing ~ ' (Prayers for Use by a Sick Person)' %}
+{% set death = 'Death, the Departed, and the Communion of Saints' %}
+{% set nation = 'The Nation' %}
+{% set canada = nation ~ ' (Specific to Canada)' %}
+{% set america = nation ~ ' (Specific to the United States or Mexico)' %}
+{% set topics = {
+    'Advent': ('Prayers of waiting and preparation for the coming of Christ.', [year, 'Christmas']),
+    'Ascension': ('Prayers for Ascension Day and the days leading to Pentecost.', ['Easter', 'Pentecost', year]),
+    worship: ('Prayers for coming before God, alone or with others, and for receiving Holy Communion.', ['General and Concluding Prayers', 'Sacraments and Ordinances']),
+    'Burial of the Dead': ('Prayers for commending the departed to God and comforting those who mourn.', [death, 'Pastoral']),
+    'Christmas': ('Prayers for Christmas Eve, Christmas Day, and the season of the Nativity.', ['Advent', 'Epiphany', year]),
+    'Collects': ('Short prayers that gather the petitions of those who pray together.', ['General and Concluding Prayers', year]),
+    'Commons of Commemoration': ('Prayers for remembering martyrs, teachers, and other witnesses to the faith.', ['Other Feasts', death]),
+    'Creation': ('Prayers for the earth, the seasons, and all whose lives depend on the land.', ['The World', 'Thanksgivings']),
+    death: ('Prayers for the dying, for those we remember, and for hope in the resurrection.', ['Burial of the Dead', 'Pastoral']),
+    'Devotional Prayers': ('Prayers for beginning and ending a time of devotion, and for growth in faith.', ['Personal Devotion', daily]),
+    'Easter': ('Prayers for the resurrection of Christ and the Sundays of Eastertide.', ['Holy Week', 'Ascension', year]),
+    'Epiphany': ('Prayers celebrating the revelation of Christ to the nations.', ['Christmas', 'Prayer for Mission', year]),
+    family: ('Prayers for family, friends, and the joys and difficulties of everyday life.', ['Family Prayer', daily, 'Those in Need']),
+    daily: ('Prayers for morning, mealtimes, evening, and the close of day.', ['Family Prayer', 'Personal Devotion']),
+    'Family Prayer': ('Prayers for a household to say together, and for loved ones near and far.', [family, daily]),
+    'General and Concluding Prayers': ('Prayers to gather up petitions and bring a time of worship to a close.', [worship, 'Collects']),
+    'Holy Week': ('Prayers from Palm Sunday through Holy Saturday, following the Passion of Christ.', ['Lent', 'Easter', year]),
+    'Intercessory Prayers': ('Prayers for others, from our homes and parishes to the nations of the world.', ['Those in Need', 'The Church', 'The World']),
+    'Lent': ('Prayers for Ash Wednesday and the weeks of penitence and preparation for Easter.', ['Holy Week', 'Easter', year]),
+    'Other Feasts': ('Prayers for saints’ days, holy days, Ember Days, and Rogationtide.', ['Commons of Commemoration', year]),
+    'Pastoral': ('Prayers for those receiving the care and ministry of the Church.', [healing, 'Those in Need', 'Sacraments and Ordinances']),
+    'Pentecost': ('Prayers for the gift of the Holy Spirit and the Sundays after Pentecost.', ['Ascension', 'Trinity Season', year]),
+    'Personal Devotion': ('Prayers for private use in times of reflection, repentance, and renewal.', ['Devotional Prayers', daily]),
+    'Prayer for Mission': ('Prayers for the Church’s witness to the love of Christ in the world.', ['The Church', 'The World']),
+    healing: ('Prayers for healing, recovery, and those who are ill.', [sick, 'Those in Need', 'Pastoral']),
+    sick: ('Prayers to say in illness, in pain, and while receiving treatment.', [healing, 'Personal Devotion']),
+    'Sacraments and Ordinances': ('Prayers for Baptism, Confirmation, Holy Communion, and other rites of the Church.', [worship, 'Pastoral']),
+    'Social Order': ('Prayers for peace, justice, and the institutions that shape our common life.', [nation, 'The World']),
+    'Supplementary Prayers': ('Prayers for meetings, Bible study, and other gatherings in parish life.', ['The Church', 'Various Occasions']),
+    'Thanksgivings': ('Prayers of gratitude for God’s gifts, both ordinary and extraordinary.', ['Creation', family]),
+    'The Church': ('Prayers for the unity, ministry, and mission of the Church.', ['Prayer for Mission', 'Intercessory Prayers']),
+    year: ('Prayers for the seasons, Sundays, and holy days of the Christian year.', ['Advent','Christmas','Epiphany','Lent','Holy Week','Easter','Ascension','Pentecost','Trinity Season','Other Feasts']),
+    nation: ('Prayers for those in authority, for public service, and for the life of the nation.', [canada, america, 'Social Order']),
+    canada: ('Prayers for the Crown and those entrusted with public office in Canada.', [nation, 'Social Order']),
+    america: ('Prayers for the president, legislators, and others in civil authority.', [nation, 'Social Order']),
+    'The World': ('Prayers for the peoples of the world, for peace, and for our shared life on earth.', ['Creation', 'Social Order', nation]),
+    'Those in Need': ('Prayers for people facing suffering, loneliness, hardship, or loss.', [healing, 'Pastoral', 'Intercessory Prayers']),
+    'Trinity Season': ('Prayers for Trinity Sunday and the Sundays that follow.', ['Pentecost', year]),
+    'Various Occasions': ('Prayers for special services and events in the life of a parish and community.', ['Supplementary Prayers', year])
+} %}

@@ -1,0 +1,8 @@
+<form class="finder" role="search" action="{{ url_prefix }}/search.html">
+    <div class="field">
+        <svg aria-hidden="true"><use href="#magnifier"/></svg>
+        <input type="search" name="q" aria-label="Search prayers" placeholder="Search by occasion, title, or words from a prayer" autocomplete="off" required minlength="3">
+        <button>Search</button>
+    </div>
+    <div class="suggestions" hidden aria-live="polite"></div>
+</form>

@@ -3,13 +3,13 @@
     <head>
         {% set url_prefix = SITEURL.rstrip('/') if SITEURL else '' %}
         <meta charset="utf-8">
-        <title>{% if page is defined %}{{ page.title }}{% else %}{{ SITENAME }}{% endif %}</title>
+        <title>{% if page is defined %}{{ page.title }}{% elif tag_name is defined %}{{ tag_name }}{% else %}Collections{% endif %}</title>
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <meta name="apple-mobile-web-app-title" content="Prayers">
         <meta name="apple-mobile-web-app-capable" content="yes">
         <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-        <meta name="theme-color" media="(prefers-color-scheme: light)" content="#d7cec7">
-        <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#111">
+        <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f1ece4">
+        <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#292420">
         <link rel="manifest" href="{{ url_prefix }}/manifest.json">
         <link rel="icon" href="{{ url_prefix }}/favicon.ico" sizes="16x16 32x32 48x48">
         <link rel="icon" type="image/png" sizes="32x32" href="{{ url_prefix }}/images/favicon-32.png">
@@ -20,22 +20,42 @@
         <link rel="apple-touch-icon" href="{{ url_prefix }}/images/touch-icon-1024.png">
         <link href="{{ url_prefix }}/css/style.css" rel="stylesheet" media="screen">
         <script defer src="https://cloud.umami.is/script.js" data-website-id="3f8ffc27-8bb4-4bdd-8baf-94c9ffd50464"></script>
+        <link href="{{ url_prefix }}/css/directory.css" rel="stylesheet">
+        <link href="{{ url_prefix }}/css/interior.css" rel="stylesheet">
+        <script defer src="{{ url_prefix }}/js/directory.js"></script>
         {% block head_addon %}{% endblock %}
     </head>
 
-    <body>
+    <body id="top" tabindex="-1">
+        <a class="skip" href="#content">Skip to content</a>
         <div id="inner-body">
+            {% set missing = page is defined and page.url in ['404.html','notfound.html'] %}
+            {% set home = page is defined and page.section_links is defined %}
+            <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+                <symbol id="magnifier" viewBox="0 0 24 24">
+                    <circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/>
+                </symbol>
+                <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+            </svg>
             <header>
-                <div class="inner">
-                    <h1><a href="{{ url_prefix }}/">{{ SITENAME }}</a></h1>
-
-                    <form action="{{ url_prefix }}/search.html" role="search">
-                        <input type="search" name="q" id="tipue_search_input" class="form-control" placeholder="Search" required minlength="3" validation="Use at least three characters">
-                    </form>
+                <div class="mast">
+                    <a class="wordmark" href="{{ url_prefix }}/">
+                        <img src="{{ url_prefix }}/images/touch-icon-180.png" width="38" height="38" alt="">{{ SITENAME }}
+                    </a>
+                    <nav id="navigation" aria-label="Main">
+                        <a href="{{ url_prefix }}/tag/">Occasions</a>
+                        <a href="{{ url_prefix }}/collections/">Collections</a>
+                        <a href="{{ url_prefix }}/about.html">About</a>
+                    </nav>
+                    <a id="find" href="{{ url_prefix }}/search.html" aria-label="Search"><svg aria-hidden="true"><use href="#magnifier"/></svg><span>Search</span></a>
+                    <button id="menu" aria-controls="navigation" aria-expanded="false" aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 6h20M2 12h20M2 18h20"/></svg></button>
                 </div>
+                {% if not missing and not home and (page is not defined or page.url != 'search.html') %}
+                    <div id="quick" hidden>{% include 'finder.html' %}</div>
+                {% endif %}
             </header>
 
-            <main id="content"{% block content_attributes %}{% endblock %}>
+            <main tabindex="-1" id="content"{% block content_attributes %}{% endblock %}>
                 {% block body %}{% endblock %}
                 {% block body_addon %}{% endblock %}
             </main>

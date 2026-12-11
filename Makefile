@@ -43,6 +43,7 @@ build-pelican-search:
 
 test:
 	$(PELICAN_PYTHON) -m pytest -q tests
+	node --test tests/calendar.test.mjs
 
 test-all:
 	$(MAKE) test

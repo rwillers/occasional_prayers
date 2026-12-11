@@ -1,0 +1,13 @@
+<div class="recovery">
+    <h2>Browse prayers</h2>
+    <div class="topics">
+        {% for tag in ['Rites of Healing','Family Prayer','Thanksgivings','The Church’s Year'] %}
+        <a href="{{ url_prefix }}/tag/{{ tag|urlencode }}/">{{ tag }}<svg aria-hidden="true"><use href="#arrow"/></svg></a>
+        {% endfor %}
+    </div>
+    <div class="further">
+        <a href="{{ url_prefix }}/tag/">All occasions</a>
+        <a href="{{ url_prefix }}/collections/">All collections</a>
+        <a href="{{ url_prefix }}/">Return home</a>
+    </div>
+</div>

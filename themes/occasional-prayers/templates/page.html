@@ -1,113 +1,74 @@
 {% extends "base.html" %}
-
-{% set section_source_map = {
-    "acna2019": {"short": "ACNA 2019", "title": "Anglican Church in North America (2019) — Occasional Prayers"},
-    "acna2019collects": {"short": "ACNA 2019", "title": "Anglican Church in North America (2019) — Collects"},
-    "coe1559": {"short": "COE 1559", "title": "Church of England (1559) — Godly Prayers"},
-    "coe1662": {"short": "COE 1662", "title": "Church of England (1662) — Prayers and Thanksgivings upon Several Occasions"},
-    "coi2004": {"short": "COI 2004", "title": "Church of Ireland (2004) — Some Prayers and Thanksgivings"},
-    "davidtaylor": {"short": "Taylor", "title": "W. David O. Taylor — Collects and occasional prayers"},
-    "other": {"short": "Other prayers", "title": "Other prayers"},
-    "parish-devotional": {"short": "Parish V", "title": "Parish Prayers — V. Devotional Prayers"},
-    "parish-intercessory": {"short": "Parish IV", "title": "Parish Prayers — IV. Intercessory Prayers"},
-    "parish-occasions": {"short": "Parish II", "title": "Parish Prayers — II. Various Occasions"},
-    "parish-sacraments": {"short": "Parish III", "title": "Parish Prayers — III. Sacraments and Ordinances"},
-    "parish-supplementary": {"short": "Parish VI", "title": "Parish Prayers — VI. Supplementary Prayers"},
-    "parish-year": {"short": "Parish I", "title": "Parish Prayers — I. The Church Year"},
-    "potec": {"short": "POTEC", "title": "Prayers of the Early Church"},
-    "tec1928": {"short": "TEC 1928", "title": "The Episcopal Church (US, 1928) — Occasional Prayers"},
-    "tec1979": {"short": "TEC 1979", "title": "The Episcopal Church (US, 1979) — Occasional Prayers"}
-} %}
-
-{% set section_key = page.url.split('/')[0] if page.url and '/' in page.url else "" %}
-{% set source_info = section_source_map.get(section_key) %}
-{% set modernizable_section_keys = section_source_map.keys() %}
-{% set modernization_disabled_section_keys = [] %}
-{% set language_modernization_enabled = section_key in modernizable_section_keys and section_key not in modernization_disabled_section_keys %}
-{% set section_sources = page.compat_section_sources if page.compat_section_sources is defined else {} %}
-{% set compat_source_info = section_sources.get(section_key) if section_sources else {} %}
-{% set mapped_section_title = source_info.title if source_info else (compat_source_info.get("title", "") if compat_source_info else "") %}
-{% set mapped_section_short_title = source_info.short if source_info else (compat_source_info.get("short_title", "") if compat_source_info else "") %}
-{% set section_title = (page.compat_section_title if page.compat_section_title is defined else "") or mapped_section_title %}
-{% set section_short_title = (page.compat_section_short_title if page.compat_section_short_title is defined else "") or mapped_section_short_title %}
-{% set section_fallback = section_key.replace('-', ' ') | title %}
-{% set source_primary = section_short_title or section_title or section_fallback %}
-{% set attribution = page.metadata.get("attribution") %}
-
-{% block head_addon %}
-    {% if page.title %}
-        <meta name="pagefind:title" content="{{ page.title }}">
-    {% endif %}
-    {% if source_primary %}
-        <meta name="pagefind:source" content="{{ source_primary }}">
-    {% endif %}
-    {% if attribution %}
-        <meta name="pagefind:attribution" content="{{ attribution }}">
-    {% endif %}
-{% endblock %}
-
-{% block content_attributes %}
- data-section-key="{{ section_key }}" data-language-modernization="{{ "true" if language_modernization_enabled else "false" }}"
-{% endblock %}
-
+{% set section_key = page.url.split('/')[0] if '/' in page.url else '' %}
+{% set source = page.compat_section_title|default('') %}
+{% set short = page.compat_section_short_title|default('') or source %}
+{% block content_attributes %} data-section-key="{{ section_key }}" data-language-modernization="{{ 'true' if section_key else 'false' }}"{% endblock %}
 {% block body %}
-    {% set url_prefix = SITEURL.rstrip('/') if SITEURL else '' %}
-    {% set breadcrumbs = page.compat_breadcrumbs if page.compat_breadcrumbs is defined else [] %}
-
-    {% if breadcrumbs %}
-        <ol class="breadcrumb">
-            <li><a href="{{ url_prefix }}/">Home</a></li>
-            {% for crumb in breadcrumbs[:-1] %}
-                <li><a href="{{ url_prefix }}{{ crumb.url }}">{{ crumb.title }}</a></li>
-            {% endfor %}
-        </ol>
-    {% endif %}
-
-    <div class="page-header">
-        <h2>{{ page.title }}</h2>
-        {% if page.metadata.get("attribution") %}
-            <small><em>{{ page.metadata.get("attribution") }}</em></small>
-        {% endif %}
-    </div>
-
-    <div data-pagefind-body>
+{% if missing %}
+    <section class="catalog results">
+        <h1>Page not found</h1>
+        <p>The prayer or page you’re looking for may have moved.</p>
+        {% include 'finder.html' %}
+        {% include 'recovery.html' %}
+    </section>
+{% elif not section_key %}
+    <article class="reading preface">
+        <h1>{{ 'About Occasional Prayers' if page.url == 'about.html' else page.title }}</h1>
         {{ page.content }}
-        <span data-pagefind-meta="title" hidden>{{ page.title }}</span>
-        {% if source_primary %}
-            <span data-pagefind-meta="source" hidden>{{ source_primary }}</span>
-        {% endif %}
-        {% if attribution %}
-            <span data-pagefind-meta="attribution" hidden>{{ attribution }}</span>
-        {% endif %}
+    </article>
+{% else %}
+<article class="reading" data-topic>
+    <div class="trail"><a href="{{ url_prefix }}/collections/">Collections</a>
+        <svg aria-hidden="true" viewBox="0 0 20 20"><path d="m7 4 6 6-6 6"/></svg>
+        <a href="{{ url_prefix }}/{{ section_key }}/">{{ short }}</a>
     </div>
-
+    <h1 data-pagefind-body data-pagefind-meta="title">{% if section_key == 'acna2019collects' and page.title.startswith('Proper ') and ' (' in page.title %}{{ page.title.split(' (')[0] }} <span class="proper-date">({{ page.title.split(' (', 1)[1] }}</span>{% else %}{{ page.title }}{% endif %}</h1>
+    <div class="imprint">
+        <a href="{{ url_prefix }}/{{ section_key }}/" data-pagefind-filter="collection" data-pagefind-meta="edition">{{ source }}</a>
+        {% if page.metadata.get('attribution') %}<em data-pagefind-meta="attribution">{{ page.metadata.attribution }}</em>{% endif %}
+    </div>
+    <div class="passage" data-pagefind-body>{{ page.content }}<span data-pagefind-meta="source" hidden>{{ short }}</span></div>
+    <div class="tools">
     <div id="format-controls" class="format-controls" data-pagefind-ignore="all" hidden>
         <div id="language-modernization" class="format-control" hidden>
-            <span class="format-control-label">Language (beta):</span>
+            <span class="format-control-label">Language (beta)</span>
             <div class="button-group">
                 <button type="button" id="toggleLanguageOriginal" class="current">Original</button><button type="button" id="toggleLanguageModern">Modernized</button>
             </div>
         </div>
 
         <div id="pronouns" class="format-control" hidden>
-            <span class="format-control-label">Pronouns:</span>
+            <span class="format-control-label">Pronouns</span>
             <div class="button-group">
                 <button type="button" id="toggleF">Female</button><button type="button" id="toggleM" class="current">Male</button>
             </div>
         </div>
     </div>
 
-    {% set tag_links = page.compat_tag_links if page.compat_tag_links is defined else [] %}
-    {% if tag_links %}
-        <div class="tags">
-            Categories:
-            <ul>
-                {% for tag in tag_links %}
-                    <li><a href="{{ url_prefix }}/tag/{{ tag.segment }}/">{{ tag.name }}</a></li>
-                {% endfor %}
-            </ul>
-        </div>
-    {% endif %}
 
-    <script src="{{ url_prefix }}/js/format.js"></script>
+        <div class="size-control">
+            <span class="format-control-label">Text size</span>
+            <div class="button-group"><button id="smaller" aria-label="Decrease text size">A−</button><button id="larger" aria-label="Increase text size">A+</button></div>
+        </div>
+        <div class="actions">
+            <button id="copy"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="14" rx="2"/><path d="M5 16H3V2h12v3"/></svg>Copy prayer</button>
+            <button id="share"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V2m-5 5 5-5 5 5M5 10H3v11h18V10h-2"/></svg>Share</button>
+        </div>
+    </div>
+    <div id="feedback" role="status"></div>
+    <textarea id="manual-copy" aria-label="Select and copy" readonly hidden></textarea>
+    {% if page.compat_tag_links %}
+    <div class="further">More prayers
+        {% for tag in page.compat_tag_links %}<a href="{{ url_prefix }}/tag/{{ tag.name|urlencode }}/">{{ tag.name }}</a>{% endfor %}
+    </div>
+    {% endif %}
+    <div class="turns" aria-label="Prayer navigation" role="navigation">
+        <a id="prev" hidden><svg aria-hidden="true"><use href="#arrow"/></svg>Previous prayer</a>
+        <a id="next" hidden>Next prayer<svg aria-hidden="true"><use href="#arrow"/></svg></a>
+    </div>
+</article>
+<script type="application/json" id="neighbors">{{ page.neighbors|default({})|tojson }}</script>
+<script src="{{ url_prefix }}/js/format.js"></script>
+<script src="{{ url_prefix }}/js/reading.js"></script>
+{% endif %}
 {% endblock %}

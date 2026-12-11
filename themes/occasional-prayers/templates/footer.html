@@ -1,4 +1,14 @@
-{% set url_prefix = SITEURL.rstrip('/') if SITEURL else '' %}
 <footer>
-    <a href="{{ url_prefix }}/about.html"><img src="{{ url_prefix }}/images/coda.png" class="coda" width="64" height="64" alt="About Occasional Prayers"></a>
+    {% if tagged_pages|default([])|length >= 25 or (page is defined and (page.section_children|default([])|length >= 25 or page.url in ['tag/index.html','search.html'])) %}
+    <a class="to-top" href="#top">Back to top <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+    {% endif %}
+    <div class="colophon">
+        <a href="{{ url_prefix }}/"><img src="{{ url_prefix }}/images/touch-icon-180.png" width="32" height="32" alt="">{{ SITENAME }}</a>
+    </div>
+    <nav aria-label="Footer">
+        <a href="{{ url_prefix }}/tag/">Occasions</a>
+        <a href="{{ url_prefix }}/collections/">Collections</a>
+        <a href="{{ url_prefix }}/about.html">About</a>
+        <a href="https://bsky.app/profile/occasionalprayers.com">Bluesky</a>
+    </nav>
 </footer>

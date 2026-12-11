@@ -1,6 +1,6 @@
 (function () {
     const pageRoot = document.getElementById("content");
-    const prayerContent = document.querySelector("[data-pagefind-body]");
+    const prayerContent = document.querySelector(".passage");
     if (!pageRoot || !prayerContent) {
         return;
     }
@@ -390,6 +390,9 @@
 
         prayerContent.innerHTML = scratch.innerHTML;
         syncControlState();
+        controls.querySelectorAll("button").forEach(button => {
+            button.setAttribute("aria-pressed", String(button.classList.contains("current")));
+        });
     }
 
     const showPronounControl = hasPronounTargets && !!pronounControl;
