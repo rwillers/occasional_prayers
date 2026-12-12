@@ -11,6 +11,13 @@ This repository contains the source for the **Occasional Prayers** website. It i
 - Keep edits focused and minimal for the task at hand.
 - Preserve front matter structure in Markdown files.
 
+## Pull Requests and Publishing
+
+- Start new work on a topic branch from the latest `origin/master`. Preserve any existing local work. Never push directly to `master`.
+- Follow [Contributing changes](README.md#contributing-changes). Run relevant tests locally and use `make test-all` for full verification.
+- Target `master` with a pull request. Keep the branch up to date and wait for **Verify build and migration checks** to pass. No reviewer approval is required.
+- Merging triggers verification and production publishing. When handling a release, confirm the `master` run of **Publish Site** passes deployment and smoke checks. Manual production runs are restricted to `master`.
+
 ## Python Code Standards
 
 - Python helper code lives primarily in `_python/` and `scripts/`.
