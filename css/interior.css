@@ -175,3 +175,34 @@ footer .to-top { color: var(--wine); width: fit-content; margin: 0 auto 28px; }
 .turns:not(:has(a:not([hidden]))) { display: none; }
 #recent .topics a { flex-direction: column; align-items: flex-start; gap: 6px; }
 #recent small { color: var(--muted); font: 14px var(--header-font-family); }
+
+#share-options {
+    width: min(360px, 100% - 64px);
+    max-height: 86vh;
+    padding: 12px 20px 20px;
+    border: 1px solid var(--rule);
+    border-radius: 16px;
+    background: var(--paper);
+    color: var(--ink);
+    font: 16px/1.4 var(--header-font-family);
+    overscroll-behavior: contain;
+}
+#share-options::backdrop { background: rgb(24 16 12 / 52%); }
+#share-options form { display: flex; align-items: center; justify-content: space-between; margin: 0; }
+#share-options h2 { font: 500 26px var(--book); margin: 0; }
+#share-options button {
+    min-height: 46px;
+    width: 100%;
+    margin-top: 8px;
+    background: var(--field);
+    color: var(--wine);
+    border-color: var(--rule);
+    font: 500 16px var(--header-font-family);
+}
+#share-options form button { background: transparent; border: none; font-size: 26px; padding: 0; width: 46px; margin: 0 -10px 0 0; }
+#share-options #share-card { background: #792b3d; border-color: #792b3d; color: white; }
+#share-options button:hover { filter: brightness(.94); }
+#card-preview { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; background: var(--band); border-radius: 8px; }
+#card-preview a { flex: 0 0 100%; scroll-snap-align: start; display: grid; place-items: center; padding: 12px 0; }
+#card-preview img { max-width: 90%; max-height: 40vh; box-shadow: 0 2px 8px #32292326; }
+#card-status:not(:empty) { color: var(--muted); font-size: 14px; text-align: center; margin-top: 8px; }

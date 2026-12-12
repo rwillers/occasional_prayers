@@ -14,6 +14,7 @@ except Exception:
 AUTHOR = "Occasional Prayers"
 SITENAME = "Occasional Prayers"
 SITEURL = ""
+PUBLIC_ORIGIN = "https://www.occasionalprayers.com"
 TIMEZONE = "UTC"
 DEFAULT_LANG = "en"
 

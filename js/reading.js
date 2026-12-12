@@ -61,18 +61,103 @@
         }
     }
     get('copy').onclick = () => copy(passage.innerText.trim(), 'Prayer copied.');
+    const dialog = get('share-options');
+    const preview = get('card-preview');
+    const status = get('card-status');
+    const cardButton = get('share-card');
+    const url = location.origin + location.pathname;
+    let generation = 0;
+    let cards = [];
+
+    function resetCards() {
+        generation++;
+        for (const link of preview.children) URL.revokeObjectURL(link.href);
+        preview.replaceChildren();
+        cards = [];
+        cardButton.disabled = true;
+        cardButton.hidden = false;
+        cardButton.textContent = 'Share prayer card';
+        status.textContent = '';
+    }
+    dialog.onclose = () => { if (!dialog.open) resetCards(); };
+
+    // Prepare files before the share tap so Safari still has user activation.
     get('share').onclick = async () => {
-        const url = location.origin + location.pathname;
         fallback.hidden = true;
         message.textContent = '';
+        resetCards();
+        const current = generation;
+        dialog.showModal();
+        status.textContent = 'Preparing prayer card…';
+        const title = document.querySelector('.reading h1').textContent.trim();
+        const attribution = document.querySelector('.imprint em')?.textContent;
+        const credit = [attribution, document.querySelector('.trail a:last-child').textContent].filter(Boolean).join(' · ');
+        try {
+            const files = await prayerCards(passage, title, credit);
+            if (current !== generation || !dialog.open) return;
+            cards = files;
+            for (const [i, file] of files.entries()) {
+                const link = document.createElement('a');
+                link.href = URL.createObjectURL(file);
+                link.download = file.name;
+                const image = new Image();
+                image.alt = 'Download ' + title + ' — card ' + (i + 1) + ' of ' + files.length;
+                image.src = link.href;
+                link.append(image);
+                preview.append(link);
+            }
+            const multiple = files.length > 1;
+            status.textContent = multiple ? files.length + ' cards · Scroll sideways to preview' : '';
+            if (navigator.share && navigator.canShare?.({files})) {
+                cardButton.textContent = multiple ? 'Share ' + files.length + ' prayer cards' : 'Share prayer card';
+            } else if (multiple) {
+                showDownloads();
+                return;
+            } else {
+                cardButton.textContent = 'Download prayer card';
+            }
+            cardButton.disabled = false;
+        } catch {
+            status.textContent = 'Couldn’t prepare the card. You can still share the text or link.';
+            cardButton.hidden = true;
+        }
+    };
+
+    function showDownloads() {
+        cardButton.hidden = true;
+        status.textContent = cards.length > 1
+            ? 'Scroll sideways and tap each card to download it.'
+            : 'Tap the card to download it.';
+    }
+
+    cardButton.onclick = async () => {
+        if (!navigator.share || !navigator.canShare?.({files: cards})) {
+            preview.firstElementChild.click();
+            return;
+        }
+        try {
+            await navigator.share({files: cards});
+            dialog.close();
+        } catch (error) {
+            if (error.name !== 'AbortError') showDownloads();
+        }
+    };
+
+    async function share(data, value, success) {
+        dialog.close();
         if (navigator.share) {
             try {
-                await navigator.share({title: document.title, url});
+                await navigator.share(data);
                 return;
             } catch (error) {
                 if (error.name === 'AbortError') return;
             }
         }
-        await copy(url, 'Prayer link copied.');
+        await copy(value, success);
+    }
+    get('share-text').onclick = () => {
+        const text = passage.innerText.trim();
+        return share({text}, text, 'Prayer copied.');
     };
+    get('share-link').onclick = () => share({title: document.title, url}, url, 'Prayer link copied.');
 })();

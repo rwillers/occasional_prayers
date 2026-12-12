@@ -2,6 +2,18 @@
 {% set section_key = page.url.split('/')[0] if '/' in page.url else '' %}
 {% set source = page.compat_section_title|default('') %}
 {% set short = page.compat_section_short_title|default('') or source %}
+{% block head_addon %}
+{% if section_key %}
+    {% set origin = (SITEURL or PUBLIC_ORIGIN).rstrip('/') %}
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="{{ SITENAME|e }}">
+    <meta property="og:title" content="{{ page.title|striptags|e }}">
+    <meta property="og:description" content="{{ page.content|replace('<br>', ' ')|replace('</p>', ' ')|striptags|truncate(180, false, '…')|e }}">
+    <meta property="og:url" content="{{ origin }}/{{ page.url|e }}">
+    <meta property="og:image" content="{{ origin }}/images/share-logo.png">
+    <meta property="og:image:alt" content="Occasional Prayers logo">
+{% endif %}
+{% endblock %}
 {% block content_attributes %} data-section-key="{{ section_key }}" data-language-modernization="{{ 'true' if section_key else 'false' }}"{% endblock %}
 {% block body %}
 {% if missing %}
@@ -52,9 +64,20 @@
         </div>
         <div class="actions">
             <button id="copy"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="14" rx="2"/><path d="M5 16H3V2h12v3"/></svg>Copy prayer</button>
-            <button id="share"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V2m-5 5 5-5 5 5M5 10H3v11h18V10h-2"/></svg>Share</button>
+            <button id="share" aria-haspopup="dialog" aria-controls="share-options"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V2m-5 5 5-5 5 5M5 10H3v11h18V10h-2"/></svg>Share</button>
         </div>
     </div>
+    <dialog id="share-options" aria-labelledby="share-heading" data-pagefind-ignore="all">
+        <form method="dialog">
+            <h2 id="share-heading">Share prayer</h2>
+            <button aria-label="Close" autofocus>×</button>
+        </form>
+        <div id="card-preview"></div>
+        <div id="card-status" role="status"></div>
+        <button id="share-card" disabled>Share prayer card</button>
+        <button id="share-text">Share plain text</button>
+        <button id="share-link">Share link</button>
+    </dialog>
     <div id="feedback" role="status"></div>
     <textarea id="manual-copy" aria-label="Select and copy" readonly hidden></textarea>
     {% if page.compat_tag_links %}
@@ -69,6 +92,7 @@
 </article>
 <script type="application/json" id="neighbors">{{ page.neighbors|default({})|tojson }}</script>
 <script src="{{ url_prefix }}/js/format.js"></script>
-<script src="{{ url_prefix }}/js/reading.js"></script>
+<script src="{{ url_prefix }}/js/prayer-card.js"></script>
+<script src="{{ url_prefix }}/js/reading.js?v=2"></script>
 {% endif %}
 {% endblock %}
