@@ -1,13 +1,13 @@
 # Cutover Readiness Report
 
-- Generated: `2026-12-11T16:50:03`
+- Generated: `2026-12-11T20:42:03`
 - FAIL checks: `0`
 - WARN checks: `2`
 
 ## Automated Checks
 | Check | Status | Detail |
 |---|---|---|
-| Build output | PASS | _build_pelican has 2552 HTML files |
+| Build output | PASS | _build_pelican has 2553 HTML files |
 | URL parity | WARN | non-tag parity exact; tag_delta_missing=609, tag_delta_extra=4 |
 | Redirect validation | PASS | redirect generation/validation succeeded |
 | Metadata audit | WARN | only known issue remains (index.md content key; handled by index-pelican.md) |

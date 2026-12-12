@@ -15,11 +15,12 @@ ROOT = Path(__file__).resolve().parents[1]
 SUMMARY_PATH = ROOT / "migration" / "parity" / "metadata_audit_summary.md"
 ISSUES_CSV_PATH = ROOT / "migration" / "parity" / "metadata_audit_issues.csv"
 
-SUPPORTED_LAYOUTS = {"home", "index", "page", "search", "tag"}
+SUPPORTED_LAYOUTS = {"home", "index", "page", "saved", "search", "tag"}
 DEFAULT_PAGE_PATHS = [
     "index-pelican.md",
     "about.md",
     "search.md",
+    "saved.md",
     "notfound.md",
     "acna2019",
     "acna2019collects",
