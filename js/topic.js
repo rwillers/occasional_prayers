@@ -100,7 +100,7 @@
     box.hidden = false;
     box.addEventListener('input', change);
     update();
-    if (history.state?.path) {
+    if (history.state?.path && history.state.scrollY == null) {
         const previous = rows.find(row => row.link.pathname === history.state.path);
         if (previous && !previous.link.hidden) {
             previous.link.focus({preventScroll: true});

@@ -32,6 +32,10 @@
     highlight();
     window.addEventListener('hashchange', highlight);
     function focusSearch() {
+        if (quick && document.documentElement.classList.contains('installed')) {
+            location.href = select('#find').href;
+            return;
+        }
         closeMenu();
         if (quick) quick.hidden = false;
         input.focus();
@@ -42,6 +46,7 @@
         else focusSearch();
     };
     document.addEventListener('keydown', event => {
+        if (document.documentElement.classList.contains('reader')) return;
         if (event.isComposing || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
         // Use native link focus so Enter, Tab and opening in a new tab work normally.
         const inList = matches && matches.contains(event.target);
@@ -94,7 +99,7 @@
         document.addEventListener('focusin', e => {
             if (!finder.contains(e.target) && !e.target.contains(finder)) dismiss();
         });
-        input.oninput = () => {
+        function suggest(restore) {
             dismiss();
             const query = input.value.trim();
             if (query.length < 3) return;
@@ -131,11 +136,24 @@
                         more.textContent = 'View all results';
                         results.append(more);
                     }
+                    if (restore) {
+                        const row = [...results.querySelectorAll('a')].find(a => a.pathname === history.state.path);
+                        row?.focus({preventScroll: true});
+                        results.scrollTop = restore.offset;
+                        window.scrollTo(0, history.state.scrollY);
+                    }
                 } catch {
                     if (current === revision) results.textContent = 'Suggestions unavailable. Press Search to try the full index.';
                 }
             }, 220);
-        };
+        }
+        input.oninput = () => suggest();
+        window.addEventListener('pageshow', () => {
+            const restore = history.state?.suggestion;
+            if (!restore) return;
+            input.value = restore.query;
+            suggest(restore);
+        });
     }
 
     function prayerEntry(path) {
