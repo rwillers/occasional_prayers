@@ -8,6 +8,7 @@ Active items:
 
 ## Future site improvements
 
+- [ ] **[Installed web app improvements](docs/installed-app.md)** — Plan for easier navigation, distraction-free reading, and more responsive touch controls in the home screen app.
 - [x] **Saved prayers** (high priority) — Add a bookmark control beside Copy and Share. Store saved prayers on the device without an account and show a Saved Prayers section on the home page when it has entries.
 - [x] **Offline access** (high priority) — Make prayers available without a connection and refresh stored copies when the device reconnects.
 - [ ] **Editorial notes** (medium priority) — Explain the calendar conventions, language modernization, and source abbreviations on the About page.
