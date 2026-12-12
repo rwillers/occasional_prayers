@@ -16,7 +16,8 @@
             notice = document.createElement('div');
             notice.id = 'offline-notice';
             notice.setAttribute('role', 'status');
-            document.body.append(notice);
+            if (standalone) document.querySelector('header').after(notice);
+            else document.body.append(notice);
         }
         clearTimeout(timer);
         notice.textContent = message;

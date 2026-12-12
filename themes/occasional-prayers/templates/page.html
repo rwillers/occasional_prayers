@@ -30,10 +30,19 @@
     </article>
 {% else %}
 <article class="reading" data-topic>
+    <a class="back" id="return" href="{{ url_prefix }}/{{ section_key }}/">{{ short }}</a>
     <div class="trail"><a href="{{ url_prefix }}/collections/">Collections</a>
         <svg aria-hidden="true" viewBox="0 0 20 20"><path d="m7 4 6 6-6 6"/></svg>
         <a href="{{ url_prefix }}/{{ section_key }}/">{{ short }}</a>
     </div>
+    <div id="reader-tools" class="tools" data-pagefind-ignore="all">
+        <button id="exit-reader">Exit</button>
+        <button id="awake" aria-pressed="false" hidden>Keep awake</button>
+        <span id="awake-status" role="status"></span>
+    </div>
+    <button id="expand" aria-label="Enter reading mode" title="Reading mode">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg>
+    </button>
     <h1 data-pagefind-body data-pagefind-meta="title">{% if section_key == 'acna2019collects' and page.title.startswith('Proper ') and ' (' in page.title %}{{ page.title.split(' (')[0] }} <span class="proper-date">({{ page.title.split(' (', 1)[1] }}</span>{% else %}{{ page.title }}{% endif %}</h1>
     <div class="imprint">
         <a href="{{ url_prefix }}/{{ section_key }}/" data-pagefind-filter="collection" data-pagefind-meta="edition">{{ source }}</a>

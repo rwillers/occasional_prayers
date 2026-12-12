@@ -5,6 +5,12 @@
         <meta charset="utf-8">
         <title>{% if page is defined %}{{ page.title }}{% elif tag_name is defined %}{{ tag_name }}{% else %}Collections{% endif %}</title>
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <script>
+            if (matchMedia('(display-mode: standalone)').matches || navigator.standalone) {
+                document.documentElement.classList.add('installed');
+                document.querySelector('meta[name=viewport]').content += ', viewport-fit=cover, interactive-widget=resizes-content';
+            }
+        </script>
         <meta name="apple-mobile-web-app-title" content="Prayers">
         <meta name="apple-mobile-web-app-capable" content="yes">
         <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -22,8 +28,10 @@
         <script defer src="https://cloud.umami.is/script.js" data-website-id="3f8ffc27-8bb4-4bdd-8baf-94c9ffd50464"></script>
         <link href="{{ url_prefix }}{{ CSS_URLS.directory }}" rel="stylesheet">
         <link href="{{ url_prefix }}{{ CSS_URLS.interior }}" rel="stylesheet">
-        <script defer src="{{ url_prefix }}/js/directory.js?v=1.8.0"></script>
+        <script defer src="{{ url_prefix }}/js/directory.js?v=1.9.0"></script>
         <script defer src="{{ url_prefix }}/js/offline.js"></script>
+        <link href="{{ url_prefix }}{{ CSS_URLS.installed }}" rel="stylesheet">
+        <script defer src="{{ url_prefix }}/js/installed.js"></script>
         {% block head_addon %}{% endblock %}
     </head>
 
@@ -63,5 +71,11 @@
 
             {% include "footer.html" %}
         </div>
+        <nav id="tabs" aria-label="App" data-pagefind-ignore="all">
+            <a href="{{ url_prefix }}/"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 11 12 2l10 9M5 9v12h5v-7h4v7h5V9"/></svg>Home</a>
+            <a href="{{ url_prefix }}/collections/"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg>Browse</a>
+            <a href="{{ url_prefix }}/search.html"><svg aria-hidden="true"><use href="#magnifier"/></svg>Search</a>
+            <a href="{{ url_prefix }}/saved.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 3h14v18l-7-5-7 5Z"/></svg>Saved</a>
+        </nav>
     </body>
 </html>

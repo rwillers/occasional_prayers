@@ -110,7 +110,8 @@
             if (current === token && restore?.path && document.activeElement === document.body) {
                 const previous = [...list.querySelectorAll('a')].find(a => a.pathname === restore.path);
                 previous?.focus({preventScroll: true});
-                previous?.scrollIntoView({block: 'center'});
+                if (restore.scrollY != null) window.scrollTo(0, restore.scrollY);
+                else previous?.scrollIntoView({block: 'center'});
             }
         } catch {
             if (current === token) {

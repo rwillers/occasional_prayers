@@ -1,7 +1,17 @@
 {% extends "base.html" %}
 {% block body %}
 <div class="directory library">
-    <h1>Collections</h1>
+    <div id="browse">
+        <h1>Browse</h1>
+        <nav aria-label="Browse">
+            <a href="{{ url_prefix }}/tag/">Occasions</a>
+            <a href="#books">Collections</a>
+            <a href="{{ url_prefix }}/calendar.html">Calendar</a>
+            <a href="{{ url_prefix }}/offline.html">Offline Access</a>
+            <a href="{{ url_prefix }}/about.html">About</a>
+        </nav>
+    </div>
+    <h1 id="books">Collections</h1>
     {% with level=2 %}{% include "books.html" %}{% endwith %}
 </div>
 {% endblock %}
