@@ -58,7 +58,15 @@ header { background: var(--band); border-bottom: 1px solid var(--rule); }
 .mast nav a { color: var(--ink); min-height: 44px; }
 .mast a:hover, .directory a:hover, .mast [aria-current], #recent button:hover { text-decoration: underline; text-decoration-thickness: 1px; }
 .mast .wordmark { font: 560 29px var(--book); letter-spacing: -.03em; margin-right: auto; gap: 11px; padding-top: 5px; }
-.wordmark img { border-radius: 22%; margin-top: -6px; }
+.wordmark::before, .colophon a::before {
+    content: "";
+    flex: none;
+    width: 32px;
+    height: 32px;
+    background: currentColor;
+    mask: url("../images/cross.svg") center / contain no-repeat;
+}
+.wordmark::before { width: 36px; height: 36px; margin-top: -6px; }
 nav { gap: 34px; }
 #find { margin-left: 30px; padding-left: 28px; border-left: 1px solid var(--input-border-color); gap: 8px; }
 #menu, #recent button { background: none; border: 0; cursor: pointer; color: var(--wine); }
@@ -117,7 +125,7 @@ svg:not(.rule svg, svg[width="0"]) {
 @media (max-width: 800px) {
     .mast { min-height: 64px; flex-wrap: wrap; }
     .mast .wordmark { font-size: clamp(19px,5.9vw,26px); gap: 7px; }
-    .wordmark img { width: 31px; height: 31px; }
+    .wordmark::before { width: 29px; height: 29px; }
     #find { margin: 0; border: none; padding: 0; }
     #find, #menu { display: flex; justify-content: center; align-items: center; width: 42px; height: 44px; }
     #find span, nav { display: none; }
