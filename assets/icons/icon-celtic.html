@@ -7,12 +7,12 @@
     <style>
       :root { color: #30272a; font-family: system-ui, sans-serif; }
       body { margin: 2rem; background: #f4f0eb; }
-      h1 { color: #592630; }
+      h1 { color: #792b3d; }
       .outputs { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1.5rem; }
       figure { margin: 0; padding: 1rem; background: white; border-radius: .5rem; box-shadow: 0 1px 5px #0002; }
       canvas { display: block; width: 128px; height: 128px; margin: 0 auto 1rem; }
       figcaption { text-align: center; }
-      a { display: inline-block; margin-top: .5rem; color: #76323f; }
+      a { display: inline-block; margin-top: .5rem; color: #792b3d; }
     </style>
   </head>
   <body>
@@ -37,9 +37,6 @@
       const vectorMarkup = (coda = false) => `
         <svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
           <defs>
-            <linearGradient id="background" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" stop-color="#8f3d4c"/><stop offset="1" stop-color="#592630"/>
-            </linearGradient>
             <path id="arm" d="M446 512 L416 172 Q512 144 608 172 L578 512 Z"/>
             <g id="cross">
               <use href="#arm"/><use href="#arm" transform="rotate(90 512 512)"/>
@@ -50,9 +47,9 @@
               <use href="#cross" fill="black" stroke="black" stroke-width="40" stroke-linejoin="round"/>
             </mask>
           </defs>
-          ${coda ? "" : '<rect width="1024" height="1024" fill="url(#background)"/>'}
-          <g fill="${coda ? "#000" : "#cdb298"}" opacity="${coda ? ".1" : "1"}">
-            <circle cx="512" cy="512" r="252" fill="none" stroke="${coda ? "#000" : "#cdb298"}" stroke-width="88" mask="url(#ring-gap)"/>
+          ${coda ? "" : '<rect width="1024" height="1024" fill="#792b3d"/>'}
+          <g fill="${coda ? "#000" : "#e8ddcc"}" opacity="${coda ? ".1" : "1"}">
+            <circle cx="512" cy="512" r="252" fill="none" stroke="${coda ? "#000" : "#e8ddcc"}" stroke-width="88" mask="url(#ring-gap)"/>
             <use href="#cross"/>
           </g>
         </svg>`;
