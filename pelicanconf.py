@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import sys
+from hashlib import sha256
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
@@ -53,6 +54,10 @@ IGNORE_FILES = ["**/.DS_Store", "AGENTS.md", "README.md", "TODO.md"]
 PATH_METADATA = r"(?P<path>.*)\.md"
 
 STATIC_PATHS = ["css", "images", "js", "manifest.json", "favicon.ico"]
+CSS_URLS = {
+    path.stem: f"/css/{path.name}?v={sha256(path.read_bytes()).hexdigest()[:12]}"
+    for path in (ROOT / "css").glob("*.css")
+}
 EXTRA_PATH_METADATA = {
     "manifest.json": {"path": "manifest.json"},
     "favicon.ico": {"path": "favicon.ico"},
