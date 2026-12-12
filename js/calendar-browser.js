@@ -1,5 +1,5 @@
 import {calendarFor, dateKey, selectedDate, changeMonth, monthDays} from './calendar.js';
-import {links, nameFor, collectPath, seasonPath, renderRelated, followToday} from './calendar-view.js';
+import {links, nameFor, collectPath, renderSeason, renderRelated, followToday} from './calendar-view.js';
 
 const get = id => document.getElementById(id);
 const days = get('days'), month = get('month'), year = get('year');
@@ -60,8 +60,7 @@ function renderSelection(date) {
         group.append(summary, list);
         prayers.append(group);
     }
-    get('season').href = seasonPath(season);
-    get('season').querySelector('span').textContent = 'Prayers for ' + season;
+    renderSeason(get('season'), season);
 }
 
 let selected;
