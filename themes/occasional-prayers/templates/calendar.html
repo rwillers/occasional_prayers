@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% from "calendar-parts.html" import season_link, divider %}
 {% block content_attributes %} data-pagefind-ignore="all"{% endblock %}
 {% block head_addon %}
 <link href="{{ url_prefix }}{{ CSS_URLS.calendar }}" rel="stylesheet">
@@ -9,10 +10,10 @@
     <noscript>Enable JavaScript to browse dates or <a href="/acna2019collects/">browse all collects</a>.</noscript>
     <div id="browser" hidden>
         <div class="month-controls">
-            <button id="previous" aria-label="Previous month">‹</button>
+            <button id="previous" aria-label="Previous month"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5 8 12 14 19"/></svg></button>
             <select id="month" aria-label="Month"></select>
             <input id="year" aria-label="Year" type="number" min="1000" max="9999" required>
-            <button id="next" aria-label="Next month">›</button>
+            <button id="next" aria-label="Next month"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 5 16 12 10 19"/></svg></button>
             <button id="jump">Today</button>
         </div>
         <div class="weekdays" aria-hidden="true">
@@ -24,11 +25,11 @@
                 <h2 id="date"></h2>
                 <div id="observances"></div>
             </div>
-            <a id="season"></a>
+            {{ season_link() }}
             <div id="prayers"></div>
         </div>
     </div>
-    <div class="conventions">{{ page.content }}</div>
+    <div class="conventions">{{ divider() }}{{ page.content }}</div>
 </div>
 <script id="calendar-links" type="application/json">{{ page.calendar_links|tojson }}</script>
 <script type="module" src="{{ url_prefix }}/js/calendar-browser.js"></script>

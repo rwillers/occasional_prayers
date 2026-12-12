@@ -61,7 +61,7 @@ function renderSelection(date) {
         prayers.append(group);
     }
     get('season').href = seasonPath(season);
-    get('season').textContent = 'Prayers for ' + season;
+    get('season').querySelector('span').textContent = 'Prayers for ' + season;
 }
 
 let selected;

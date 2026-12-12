@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% from "calendar-parts.html" import season_link, divider %}
 
 {% block head_addon %}
     <script type="application/ld+json">
@@ -31,7 +32,7 @@
                 <div id="observance" hidden></div>
                 <div class="daily-links">
                     <a id="collect">Collect of the Day</a>
-                    <a id="season"><svg viewBox="0 0 20 24" aria-hidden="true"><path d="M6 21V10h8v11M3 21h14M10 8C5 7 9 4 10 1c1 3 5 6 0 7Z"/></svg><span></span></a>
+                    {{ season_link() }}
                 </div>
                 <div id="also-today"></div>
                 <details class="related-day" id="related-day" hidden>
@@ -43,7 +44,7 @@
             <script id="calendar-links" type="application/json">{{ page.calendar_links|tojson }}</script>
             <script type="module" src="{{ url_prefix }}/js/today.js"></script>
         </section>
-        <div class="rule" aria-hidden="true"><svg viewBox="0 0 60 20" fill="currentColor"><path d="M30 1 35 10 30 19 25 10ZM21 10Q13 -1 1 10Q13 6 21 10M39 10Q47 21 59 10Q47 14 39 10M21 10Q13 21 1 10Q13 14 21 10M39 10Q47 -1 59 10Q47 6 39 10"/></svg></div>
+        {{ divider() }}
         <section id="saved" hidden>
             <div class="section-title">
                 <h2>Saved Prayers</h2>
