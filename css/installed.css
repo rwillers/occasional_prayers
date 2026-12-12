@@ -51,6 +51,8 @@
         min-height: 44px;
         min-width: 44px;
     }
+    .installed .further { align-items: center; }
+    .installed footer nav a { box-sizing: border-box; }
     .installed :is(nav:not(#tabs) a, .further a) { display: inline-flex; align-items: center; }
     .installed :is(button:enabled, a, summary):active { opacity: .62; }
     .installed #return { display: flex; }
