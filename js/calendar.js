@@ -91,3 +91,27 @@ export function calendarFor(date) {
     const collect = observed[0] || weekly;
     return {season: season(), collect, observed, weekly};
 }
+
+// Local noon keeps calendar navigation independent of UTC offsets and DST.
+export function dateKey(date) {
+    const pad = n => String(n).padStart(2, '0');
+    return [date.getFullYear(), pad(date.getMonth()+1), pad(date.getDate())].join('-');
+}
+
+export function selectedDate(search, today) {
+    const key = new URLSearchParams(search).get('date');
+    if (!/^[1-9]\d{3}-\d\d-\d\d$/.test(key)) return today;
+    const date = new Date(key + 'T12:00:00');
+    return dateKey(date) === key ? date : today;
+}
+
+export function changeMonth(date, month, year = date.getFullYear()) {
+    const last = new Date(year, month+1, 0).getDate();
+    return new Date(year, month, Math.min(last, date.getDate()), 12);
+}
+
+export function monthDays(date) {
+    const year = date.getFullYear(), month = date.getMonth();
+    const length = new Date(year, month+1, 0).getDate();
+    return Array.from({length}, (_, i) => new Date(year, month, i+1, 12));
+}

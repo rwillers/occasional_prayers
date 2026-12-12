@@ -30,6 +30,7 @@ PAGE_PATHS = [
     "404.md",
     "search.md",
     "saved.md",
+    "calendar.md",
     "offline.md",
     "notfound.md",
     "acna2019",

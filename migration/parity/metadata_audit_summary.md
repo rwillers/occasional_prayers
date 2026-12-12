@@ -1,11 +1,12 @@
 # Metadata Audit Summary
 
-- Markdown files audited: `2513`
+- Markdown files audited: `2514`
 - Distinct front matter keys: `12`
-- Distinct layout values: `6`
+- Distinct layout values: `7`
 - Total issues: `1`
 
 ## Layout Distribution
+- `calendar`: 1
 - `home`: 2
 - `index`: 16
 - `page`: 2492

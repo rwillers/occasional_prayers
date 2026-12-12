@@ -26,6 +26,7 @@ EXPECTED_EXTRA_URLS = {
     "/404.html",
     "/collections/index.html",
     "/saved.html",
+    "/calendar.html",
     "/offline.html",
 }
 EXPECTED_EXTRA_URL_PREFIXES = ("/coe1559/",)
