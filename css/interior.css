@@ -145,7 +145,6 @@ footer a, footer a:visited, footer a:active { color: var(--muted); text-decorati
 footer a:hover { text-decoration: underline; }
 .colophon, .colophon a, .to-top, footer nav { display: flex; align-items: center; justify-content: center; gap: 12px; }
 .colophon a { flex-direction: column; font: 500 21px var(--book); color: var(--wine); }
-.colophon img { border-radius: 22%; opacity: .84; }
 .colophon::before, .colophon::after { content: ''; height: 1px; background: var(--rule); flex: 1; margin: 0 0 30px; }
 footer nav { flex-wrap: wrap; gap: 0 clamp(12px,3vw,26px); font-size: 14px; }
 footer .to-top { color: var(--wine); width: fit-content; margin: 0 auto 28px; }
