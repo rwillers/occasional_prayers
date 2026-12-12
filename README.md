@@ -40,9 +40,9 @@ The Urubu -> Pelican + PageFind migration was completed on 2026-02-15.
 - Build PageFind index:
   - `make build-pagefind`
   - or `npx --yes pagefind@1.6.0 --site _build_pelican --output-subdir pagefind --exclude-selectors "header,footer,#pronouns,.tags,script,style"`
-- Build Pelican + PageFind in sequence:
+- Build Pelican, Pagefind and the offline library in sequence:
   - `make build-pelican-search`
-- Check author search against the generated index (also runs during a full build):
+- Check author search, package integrity and offline behavior (also runs during a full build):
   - `make test-search`
 - Run the Python and calendar tests:
   - `make test`
@@ -72,6 +72,26 @@ The Urubu -> Pelican + PageFind migration was completed on 2026-02-15.
 - Generate deployment readiness report:
   - `make cutover-readiness`
   - or `.venv-pelican/bin/python scripts/cutover_readiness.py`
+
+## Offline access
+
+Run `make build` and serve the complete output with
+`python3 -m http.server --bind 127.0.0.1 --directory _build_pelican 8000`.
+Use a fresh browser profile at `http://localhost:8000/offline.html`. Service
+workers require HTTPS or a local origin. The Pelican-only preview omits the
+search index and offline package.
+
+The build packs the static pages, assets and Pagefind files into
+`library.bin`. Its compressed SHA-256 digest in `library.json` identifies the
+edition. The worker verifies and expands the package before replacing a single
+Cache Storage entry. To preview source changes after downloading, rebuild and
+choose **Check for updates** or **Remove download**.
+
+For a device check, install from HTTPS, open the icon while online and wait for
+confirmation. In airplane mode reopen the app, search for Willers, follow a
+result and open the daily collect. Reconnect and verify that updates work.
+Removing the download should keep Saved Prayers and suppress automatic downloads
+on later launches.
 
 ## Contributing changes
 

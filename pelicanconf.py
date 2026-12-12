@@ -30,6 +30,7 @@ PAGE_PATHS = [
     "404.md",
     "search.md",
     "saved.md",
+    "offline.md",
     "notfound.md",
     "acna2019",
     "acna2019collects",
@@ -53,7 +54,7 @@ PAGE_EXCLUDES: list[str] = []
 IGNORE_FILES = ["**/.DS_Store", "AGENTS.md", "README.md", "TODO.md"]
 PATH_METADATA = r"(?P<path>.*)\.md"
 
-STATIC_PATHS = ["css", "images", "js", "manifest.json", "favicon.ico"]
+STATIC_PATHS = ["css", "images", "js", "sw.js", "manifest.json", "favicon.ico"]
 CSS_URLS = {
     path.stem: f"/css/{path.name}?v={sha256(path.read_bytes()).hexdigest()[:12]}"
     for path in (ROOT / "css").glob("*.css")

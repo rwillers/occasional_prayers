@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block content_attributes %} data-pagefind-ignore="all"{% endblock %}
+{% block body %}
+<article class="reading" id="offline">
+    <h1>{{ page.title }}</h1>
+    {{ page.content }}
+    <div class="tools">
+        <div id="offline-status" role="status" aria-atomic="true"></div>
+        <button id="download" class="current" hidden>Download for offline use</button>
+        <button id="remove-download" hidden>Remove download</button>
+        <noscript>Enable JavaScript to download the prayer book.</noscript>
+    </div>
+    <p>While you’re using the site, it checks for updates when you reconnect. Removing the download keeps your saved prayers and reading preferences.</p>
+    <h2>Add to your home screen</h2>
+    <p>On iPhone or iPad, open the Share menu in Safari and choose <strong>Add to Home Screen</strong>. On Android, open the browser menu and choose <strong>Install app</strong> or <strong>Add to Home screen</strong>.</p>
+    <p>Open the installed app while connected and leave it open until the automatic download finishes. Your browser and the app may keep separate downloads and saved prayers.</p>
+</article>
+{% endblock %}

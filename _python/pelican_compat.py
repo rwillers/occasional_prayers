@@ -16,7 +16,7 @@ import yaml
 
 from calendar_links import calendar_links
 
-SUPPORTED_LAYOUTS = {"home", "index", "page", "saved", "search", "tag"}
+SUPPORTED_LAYOUTS = {"home", "index", "page", "offline", "saved", "search", "tag"}
 _FRONT_MATTER_CACHE: dict[str, dict[str, Any]] = {}
 
 
