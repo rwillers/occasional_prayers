@@ -94,5 +94,5 @@
 
 @media (display-mode: standalone) and (prefers-reduced-motion: no-preference) {
     @view-transition { navigation: auto; }
-    ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 120ms; }
+    ::view-transition-group(root), ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 250ms; }
 }
