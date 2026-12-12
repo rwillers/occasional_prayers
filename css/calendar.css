@@ -17,7 +17,7 @@
     font: 28px var(--book);
 }
 .calendar select, .calendar input { color: var(--ink); font-size: 24px; }
-.calendar select { cursor: pointer; }
+.calendar select { cursor: pointer; text-align: right; }
 .calendar option { background: var(--field); }
 .calendar input { width: 74px; text-align: center; }
 #jump {
@@ -34,7 +34,13 @@
     letter-spacing: .06em;
     padding-bottom: 10px;
 }
-#days { gap: 1px; background: var(--rule); border: 1px solid var(--rule); }
+#days {
+    gap: 1px;
+    background: var(--band);
+    border: 1px solid var(--rule);
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+}
 #days button {
     position: relative;
     display: flex;
@@ -43,6 +49,8 @@
     padding: 10px 3px 6px;
     min-height: 78px;
     border-radius: 0;
+    box-shadow: 0 0 0 1px var(--rule);
+    font-variant-numeric: lining-nums tabular-nums;
     background: var(--paper);
     color: var(--ink);
     font-size: 21px;
@@ -50,10 +58,10 @@
 #days span { font: 15px/1.15 var(--book); margin-top: 4px; text-wrap: balance; color: var(--wine); }
 #days small { position: absolute; right: 5px; top: 6px; font: 13px var(--header-font-family); }
 #days button:hover, .month-controls button:hover { background: var(--band); }
-#days [aria-current] { box-shadow: inset 0 0 0 2px var(--gold); }
+#days [aria-current] { box-shadow: 0 0 0 1px var(--rule), inset 0 0 0 2px var(--gold); }
 #days button[aria-pressed=true] { background: var(--wine); color: var(--paper); }
 #days button[aria-pressed=true] span { color: inherit; }
-#days button:focus-visible { z-index: 1; outline-offset: 1px; }
+#days button:focus-visible { outline: 2px solid currentColor; outline-offset: -4px; }
 #selection { margin: 34px auto; max-width: 680px; }
 #observances, #prayers, .conventions { font: 16px/1.5 var(--header-font-family); color: var(--muted); }
 #observances > div { margin-top: 18px; }
