@@ -16,7 +16,16 @@ import yaml
 
 from calendar_links import calendar_links
 
-SUPPORTED_LAYOUTS = {"home", "index", "page", "offline", "saved", "search", "tag"}
+SUPPORTED_LAYOUTS = {
+    "calendar",
+    "home",
+    "index",
+    "page",
+    "offline",
+    "saved",
+    "search",
+    "tag",
+}
 _FRONT_MATTER_CACHE: dict[str, dict[str, Any]] = {}
 
 
@@ -365,7 +374,10 @@ def attach_compat_context(generators: list[Any]) -> None:
     if not section_links:
         section_links = sorted(section_index_pages.values(), key=_sort_key)
     home_page.section_links = section_links
-    home_page.calendar_links = calendar_links(pages)
+    links = calendar_links(pages)
+    for page in pages:
+        if _layout_value(page) in {"home", "calendar"}:
+            page.calendar_links = links
 
 
 class CompatTagPagesGenerator(Generator):

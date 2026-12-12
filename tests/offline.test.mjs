@@ -156,3 +156,19 @@ test('browser opt-in, standalone first launch, reconnect and removal preference'
         assert.equal(actions.at(-1), 'download');
     }
 });
+
+test('calendar shares the home page data and all prayer links resolve offline', () => {
+    const data = html => html.match(/<script id="calendar-links"[^>]*>(.*?)<\/script>/s)[1];
+    const calendar = read('calendar.html').toString();
+    assert.match(calendar, /data-pagefind-ignore="all"/);
+    assert.equal(data(calendar), data(read('index.html').toString()));
+    const links = JSON.parse(data(calendar));
+    for (let id = 1; id <= 118; id++) {
+        assert.ok(links[id].title);
+        read('acna2019collects/' + id + '.html');
+        for (const [path] of links[id].related) read(path);
+    }
+    for (const season of ['Advent','Christmas','Epiphany','Lent','Holy Week','Easter','Ascension','Pentecost','Trinity Season']) {
+        read('tag/' + season + '/index.html');
+    }
+});

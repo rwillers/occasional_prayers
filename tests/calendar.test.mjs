@@ -1,7 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {calendarFor} from '../js/calendar.js';
+import {calendarFor, dateKey, selectedDate, changeMonth, monthDays} from '../js/calendar.js';
 
 const on = iso => calendarFor(new Date(iso + 'T12:00:00'));
 
@@ -50,4 +50,29 @@ test('400-year sweep produces valid weekly and daily IDs, including leap days', 
         }
     }
     for (const id of ids) readFileSync(new URL('../acna2019collects/'+id+'.md', import.meta.url));
+});
+
+test('date links accept only real local calendar dates', () => {
+    const today = new Date(2026,11,31,23);
+    for (const search of ['', '?date=bad', '?date=2026-02-29', '?date=2027-13-01', '?date=2027-3-1']) {
+        assert.equal(selectedDate(search, today), today);
+    }
+    const date = selectedDate('?date=2027-03-25', today);
+    assert.equal(dateKey(date), '2027-03-25');
+    assert.deepEqual(calendarFor(date).observed, [32,96]);
+    assert.deepEqual(on('2026-11-01').observed, [114]);
+});
+
+test('month navigation clamps leap days and crosses year boundaries', () => {
+    const jan = new Date(2028,0,31);
+    assert.equal(dateKey(changeMonth(jan, -1)), '2027-12-31');
+    assert.equal(dateKey(changeMonth(jan, 12)), '2029-01-31');
+    assert.equal(dateKey(changeMonth(jan, 1, 2027)), '2027-02-28');
+    const leap = changeMonth(jan, 1);
+    assert.equal(dateKey(leap), '2028-02-29');
+    assert.equal(monthDays(leap).length, 29);
+    const march = monthDays(new Date(2027,2,25));
+    assert.equal(march[0].getDay(), 1);
+    assert.equal(march.length, 31);
+    assert.equal(dateKey(march[30]), '2027-03-31');
 });

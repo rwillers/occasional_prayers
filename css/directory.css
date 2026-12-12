@@ -149,13 +149,15 @@ svg:not(.rule svg, svg[width="0"]) {
 #collect::after { content: ''; margin-left: 18px; height: 18px; border-right: 1px solid var(--rule); }
 #also-today, #related-day { font: 15px/1.5 var(--header-font-family); color: var(--muted); }
 #also-today:not(:empty) { margin-top: 6px; }
-#related-day summary { color: var(--wine); cursor: pointer; width: fit-content; padding: 6px 0; margin: auto; }
-#related-day summary:hover { text-decoration: underline; text-underline-offset: .2em; }
-#day-list { text-align: left; margin: 10px 0 0; }
-#day-list a { display: flex; align-items: baseline; gap: 12px; justify-content: space-between; border-top: 1px solid var(--rule); padding: 12px 0; font: 18px/1.35 var(--book); }
-#day-list small { flex: none; color: var(--muted); font: 14px var(--header-font-family); }
+.related-day summary { color: var(--wine); cursor: pointer; width: fit-content; padding: 6px 0; margin: auto; }
+.related-day summary:hover { text-decoration: underline; text-underline-offset: .2em; }
+.day-list { text-align: left; margin: 10px 0 0; }
+.day-list a { display: flex; align-items: baseline; gap: 12px; justify-content: space-between; border-top: 1px solid var(--rule); padding: 12px 0; font: 18px/1.35 var(--book); }
+.day-list small { flex: none; color: var(--muted); font: 14px var(--header-font-family); }
 @media (max-width: 480px) {
     .daily-links { flex-direction: column; gap: 1px; }
     #collect::after { display: none; }
-    #day-list a { flex-direction: column; gap: 4px; }
+    .day-list a { flex-direction: column; gap: 4px; }
 }
+
+.browse-calendar { display: inline-block; margin-top: 12px; font: 16px var(--header-font-family); }
