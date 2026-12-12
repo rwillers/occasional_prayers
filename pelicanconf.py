@@ -28,6 +28,7 @@ PAGE_PATHS = [
     "about.md",
     "404.md",
     "search.md",
+    "saved.md",
     "notfound.md",
     "acna2019",
     "acna2019collects",

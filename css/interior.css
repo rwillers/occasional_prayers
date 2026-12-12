@@ -57,7 +57,9 @@
 .tools button:disabled { opacity: .55; cursor: default; }
 .format-control-label { font-size: 14px; }
 .tools .button-group { display: flex; }
-.actions { margin-left: auto; }
+.actions { margin-left: auto; flex-wrap: wrap; }
+#save[hidden] { display: none; }
+#save[aria-pressed="true"] svg { fill: currentColor; }
 .actions button { gap: 7px; border: none; background: transparent; padding: 0 6px; }
 .reading .actions svg { width: 17px; height: 17px; }
 #feedback:not(:empty) { margin-top: 12px; color: var(--wine); }
@@ -153,6 +155,10 @@ footer .to-top { color: var(--wine); width: fit-content; margin: 0 auto 28px; }
     .refine select { width: 100%; flex-basis: 120px; }
     .recovery .topics a { padding-block: 12px; }
 }
+@media (max-width: 360px) {
+    .actions { gap: 4px; }
+    .actions button { padding: 0 2px; gap: 4px; }
+}
 @media print {
     @page { margin: 20mm; }
     :root { color-scheme: light; --paper: white; --ink: black; --muted: #333; --wine: #222; }
@@ -173,8 +179,8 @@ footer .to-top { color: var(--wine); width: fit-content; margin: 0 auto 28px; }
     letter-spacing: normal;
 }
 .turns:not(:has(a:not([hidden]))) { display: none; }
-#recent .topics a { flex-direction: column; align-items: flex-start; gap: 6px; }
-#recent small { color: var(--muted); font: 14px var(--header-font-family); }
+:is(#recent, #saved) .topics a { flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: 6px; }
+:is(#recent, #saved) small { color: var(--muted); font: 14px var(--header-font-family); }
 
 #share-options {
     width: min(360px, 100% - 64px);

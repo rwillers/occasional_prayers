@@ -7,7 +7,7 @@ Active items:
 
 ## Future site improvements
 
-- [ ] **Saved prayers** (high priority) — Add a bookmark control beside Copy and Share. Store saved prayers on the device without an account and show a Saved Prayers section on the home page when it has entries.
+- [x] **Saved prayers** (high priority) — Add a bookmark control beside Copy and Share. Store saved prayers on the device without an account and show a Saved Prayers section on the home page when it has entries.
 - [ ] **Offline access** (high priority) — Make prayers available without a connection and refresh stored copies when the device reconnects.
 - [ ] **Editorial notes** (medium priority) — Explain the calendar conventions, language modernization, and source abbreviations on the About page.
 - [ ] **Calendar browsing** (medium priority) — Let readers choose a date to find its collect, observances, and related prayers when preparing services.

@@ -132,7 +132,7 @@ svg:not(.rule svg, svg[width="0"]) {
     .topics { grid-template-columns: 1fr; }
     .field { padding: 4px 4px 4px 12px; gap: 4px; }
     .field button { padding: 0 15px; }
-    #occasions { display: flex; flex-direction: column; }
+    #occasions, section#saved:not([hidden]) { display: flex; flex-direction: column; }
     .section-title { display: contents; }
     .section-title a { order: 3; margin-top: 20px; }
     .directory section:not(.intro) { padding-top: 28px; }

@@ -138,35 +138,95 @@
         };
     }
 
+    function prayerEntry(path) {
+        return {
+            path,
+            title: select('.reading h1').textContent,
+            source: select('[data-pagefind-meta="source"]').textContent
+        };
+    }
+
+    function showPrayers(panel, items) {
+        const links = panel.querySelector('.topics');
+        links.replaceChildren();
+        for (const item of items) {
+            const link = document.createElement('a');
+            link.href = item.path;
+            link.textContent = item.title;
+            if (item.source) {
+                const source = document.createElement('small');
+                source.textContent = item.source;
+                link.append(source);
+            }
+            links.append(link);
+        }
+    }
+
+    const save = select('#save');
+    const saved = select('#saved');
+    const empty = select('#saved-empty');
+    if (save || saved) {
+        const key = 'saved-prayers';
+        function readSaved() {
+            const items = JSON.parse(localStorage.getItem(key) || '[]');
+            if (!Array.isArray(items)) return [];
+            return items.filter(item => typeof item?.title === 'string' &&
+                typeof item.path === 'string' && /^\/[a-z0-9-]+\/[^\s?#]+$/i.test(item.path));
+        }
+        function update(items) {
+            if (saved) {
+                if (empty) empty.hidden = items.length > 0;
+                else saved.hidden = !items.length;
+                showPrayers(saved, empty ? items : items.slice(0, 6));
+            }
+            if (save) {
+                const active = items.some(item => item.path === save.dataset.path);
+                save.setAttribute('aria-pressed', String(active));
+                save.querySelector('span').textContent = active ? 'Saved' : 'Save';
+                save.title = active ? 'Remove from Saved Prayers' : 'Save on this device';
+            }
+        }
+        function refresh() {
+            try { update(readSaved()); } catch { update([]); }
+        }
+        if (save) {
+            save.hidden = false;
+            save.onclick = () => {
+                const feedback = select('#feedback');
+                try {
+                    const items = readSaved();
+                    const path = save.dataset.path;
+                    const next = items.filter(item => item.path !== path);
+                    const adding = next.length === items.length;
+                    if (adding) next.unshift(prayerEntry(path));
+                    localStorage.setItem(key, JSON.stringify(next));
+                    update(next);
+                    feedback.textContent = adding ? 'Saved on this device.' : 'Removed from Saved Prayers.';
+                } catch {
+                    feedback.textContent = 'Couldn’t update Saved Prayers. Check your browser’s storage settings.';
+                }
+            };
+        }
+        refresh();
+        window.addEventListener('pageshow', refresh);
+        window.addEventListener('storage', event => {
+            if (event.key === key || event.key === null) refresh();
+        });
+    }
+
     // Limit history to this tab, and only store local prayer paths and titles.
     try {
         const key = 'recent-prayers';
-        const recent = JSON.parse(sessionStorage.getItem(key) || '[]');
         const panel = select('#recent');
         if (select('[data-section-key]:not([data-section-key=""]) [data-pagefind-body]')) {
-            const entry = {
-                path: location.pathname + location.search,
-                title: select('.reading h1').textContent,
-                source: select('[data-pagefind-meta="source"]').textContent
-            };
+            const recent = JSON.parse(sessionStorage.getItem(key) || '[]');
+            const entry = prayerEntry(location.pathname + location.search);
             sessionStorage.setItem(key, JSON.stringify([entry, ...recent.filter(p => p.path.split('?')[0] !== location.pathname)].slice(0,4)));
         }
         function showRecent() {
             const items = JSON.parse(sessionStorage.getItem(key) || '[]');
             panel.hidden = !items.length;
-            const links = panel.querySelector('.topics');
-            links.replaceChildren();
-            for (const item of items) {
-                const link = document.createElement('a');
-                link.href = item.path;
-                link.textContent = item.title;
-                if (item.source) {
-                    const source = document.createElement('small');
-                    source.textContent = item.source;
-                    link.append(source);
-                }
-                links.append(link);
-            }
+            showPrayers(panel, items);
         }
         if (panel) {
             window.addEventListener('pageshow', showRecent);
