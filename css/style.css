@@ -10,7 +10,6 @@
 	--body-color: #565656;
 	--rubric-color: #76323f;
 	--rubric-visited-color: #6c2d3c;
-	--header-background-color: #d7cec7;
 	--line-color: #d7cec7;
 
 	--input-background-color: #f4f2f0;
@@ -32,7 +31,7 @@ html {
 }
 
 body {
-	background-color: var(--header-background-color);
+	background-color: var(--band);
 	color: var(--body-color);
 	font-size: var(--body-font-size);
 	margin: 0;
@@ -212,7 +211,6 @@ button.current {
 		--body-color: #ccc;
 		--rubric-color: #ccc;
 		--rubric-visited-color: #aaa;
-		--header-background-color: #111;
 		--line-color: #444;
 		--input-background-color: #333;
 		--input-border-color: #000;
