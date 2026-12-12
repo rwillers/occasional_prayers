@@ -73,15 +73,23 @@ The Urubu -> Pelican + PageFind migration was completed on 2026-02-15.
   - `make cutover-readiness`
   - or `.venv-pelican/bin/python scripts/cutover_readiness.py`
 
+## Contributing changes
+
+All changes to `master`, including prayer edits and documentation, go through a pull request. The [branch ruleset](https://github.com/rwillers/occasional_prayers/rules/29337895) applies to administrators too. It blocks direct pushes, force pushes and deletion of `master`.
+
+1. Start from the latest remote branch with `git fetch origin` and `git switch -c my-change origin/master`. Replace `my-change` with a descriptive name.
+2. Make and review your edits. Run `make test-all` for the full local verification suite. Commit the intended files and push with `git push -u origin HEAD`.
+3. Open a pull request targeting `master` on GitHub or with `gh pr create --base master`.
+4. Wait for **Verify build and migration checks** to pass. If it fails, fix the issue on the same branch and push again. If `master` advances, update the PR branch and wait for verification to run again.
+5. Review the diff and merge. Maintainers can merge their own PRs without a second reviewer. Follow the [Publish Site run](https://github.com/rwillers/occasional_prayers/actions/workflows/publish.yml) on `master` through deployment and smoke checks.
+
 ## Publishing Automation
 
-GitHub Actions workflow: `.github/workflows/publish.yml`
+The [Publish Site workflow](.github/workflows/publish.yml) runs tests, builds the site and search index, validates redirects and checks migration readiness on pushes and pull requests. Feature branches and PRs run verification only. Merging creates a push to `master`, which repeats verification before publishing to Cloudflare Pages.
 
-Behavior:
+To republish manually, open **Actions → Publish Site → Run workflow**, select `master` and enable **Deploy this revision to production**. Leaving it unchecked runs verification only. The GitHub `production` environment permits deployments only from the `master` branch, including manual runs.
 
-- Runs build + migration checks on pull requests and pushes.
-- Deploys on pushes to `master`.
-- Supports manual deploy via workflow dispatch (`deploy: true`).
+### Deployment configuration
 
 Create a GitHub Actions environment named `production`. Add these environment secrets:
 
@@ -92,7 +100,7 @@ Required GitHub repository variable:
 
 - `CLOUDFLARE_PAGES_PROJECT_NAME`: name of the existing Cloudflare Pages project.
 
-The deploy job is bound to the `production` environment, so its protection rules apply before Cloudflare credentials become available. Restrict deployment branches to `master` and add required reviewers if production deploys should require approval.
+In the `production` environment, select **Selected branches and tags** and allow only the branch `master`. Keep the required check name in the branch ruleset synchronized with the verification job name in the workflow.
 
 The Pages project's production branch must also be `master`. The workflow uploads the generated `_build_pelican/` directory with Wrangler, records a GitHub deployment, and runs smoke checks against the deployment-specific `pages.dev` URL. Configure `occasionalprayers.com` and `www.occasionalprayers.com` as custom domains on the Pages project before DNS cutover.
 
