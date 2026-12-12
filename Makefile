@@ -40,10 +40,11 @@ build-pagefind-smoke:
 build-pelican-search:
 	$(MAKE) build-pelican
 	$(MAKE) build-pagefind
+	$(PELICAN_PYTHON) scripts/build_offline.py
 	$(MAKE) test-search
 
 test-search:
-	node --test tests/search.test.mjs
+	node --test tests/search.test.mjs tests/offline.test.mjs
 
 test:
 	$(PELICAN_PYTHON) -m pytest -q tests

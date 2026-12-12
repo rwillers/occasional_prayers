@@ -138,4 +138,12 @@ jobs:
           curl --retry 5 --retry-all-errors --retry-delay 2 -fsSL "${SITE_URL}/js/search.js" -o "$TMP_HTML"
           grep -Fq '/pagefind/pagefind.js' "$TMP_HTML"
           curl --retry 5 --retry-all-errors --retry-delay 2 -fsSIL "${SITE_URL}/pagefind/pagefind.js" >/dev/null
+          curl --retry 5 -fsSL "${SITE_URL}/offline.html" -o "$TMP_HTML"
+          grep -Fq 'id="offline-status"' "$TMP_HTML"
+          curl --retry 5 -fsSL "${SITE_URL}/sw.js" -o "$TMP_HTML"
+          grep -Fq '/offline-library' "$TMP_HTML"
+          curl --retry 5 -fsSL "${SITE_URL}/library.json" -o "$TMP_HTML"
+          VERSION=$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["version"])' "$TMP_HTML")
+          curl --retry 5 -fsSL "${SITE_URL}/library.bin?v=${VERSION}" -o "$TMP_HTML"
+          echo "${VERSION}  ${TMP_HTML}" | sha256sum --check
           test "$(curl --retry 5 --retry-all-errors --retry-delay 2 -s -o /dev/null -w "%{http_code}" "${SITE_URL}/this-page-should-not-exist")" = "404"

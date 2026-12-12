@@ -212,3 +212,14 @@ footer .to-top { color: var(--wine); width: fit-content; margin: 0 auto 28px; }
 #card-preview a { flex: 0 0 100%; scroll-snap-align: start; display: grid; place-items: center; padding: 12px 0; }
 #card-preview img { max-width: 90%; max-height: 40vh; box-shadow: 0 2px 8px #32292326; }
 #card-status:not(:empty) { color: var(--muted); font-size: 14px; text-align: center; margin-top: 8px; }
+
+#offline .tools { padding-bottom: 20px; border-bottom: 1px solid var(--rule); gap: 12px; }
+#offline-status { flex-basis: 100%; }
+#offline h2 { font-weight: 500; margin-top: 32px; }
+#offline-notice:not(:empty) {
+    position: fixed; bottom: max(16px, env(safe-area-inset-bottom)); left: 50%;
+    transform: translateX(-50%); width: max-content; max-width: 85vw;
+    background: var(--ink); color: var(--paper); padding: 10px 16px;
+    border-radius: var(--radius-sm); font: 15px/1.4 var(--header-font-family);
+    pointer-events: none;
+}

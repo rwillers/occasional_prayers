@@ -1,0 +1,158 @@
+import assert from 'node:assert/strict';
+import {createHash} from 'node:crypto';
+import {readFileSync, readdirSync} from 'node:fs';
+import {test} from 'node:test';
+import {runInNewContext} from 'node:vm';
+import {gzipSync, gunzipSync} from 'node:zlib';
+
+const read = path => readFileSync('_build_pelican/' + path);
+const packageBytes = read('library.bin');
+const metadata = JSON.parse(read('library.json'));
+const digest = bytes => createHash('sha256').update(bytes).digest('hex');
+
+test('package reproduces every page, local asset and search file', () => {
+    assert.equal(digest(packageBytes), metadata.version);
+    assert.equal(packageBytes.length, metadata.bytes);
+    const raw = gunzipSync(packageBytes);
+    assert.equal(raw.length, metadata.expanded);
+    const start = raw.readUInt32BE() + 4;
+    const files = JSON.parse(raw.subarray(4, start));
+    const paths = readdirSync('_build_pelican', {recursive: true, withFileTypes: true})
+        .filter(entry => entry.isFile())
+        .map(entry => (entry.parentPath ?? entry.path).slice('_build_pelican'.length) + '/' + entry.name)
+        .filter(path => /\.html$|^\/(css|images|js|pagefind)\/|^\/(manifest.json|favicon.ico)$/.test(path));
+    assert.deepEqual(Object.keys(files).sort(), paths.sort());
+    for (const [path, [offset, length]] of Object.entries(files)) {
+        assert.ok(raw.subarray(start + offset, start + offset + length).equals(read(path.slice(1))), path);
+    }
+    assert.match(files['/js/today.js'][2], /javascript/);
+    const footer = read('offline.html').toString().split('<footer>')[1];
+    assert.match(footer, /Occasions.*Collections.*Saved Prayers.*Offline Access.*About/s);
+    assert.doesNotMatch(footer, /Bluesky/);
+    assert.match(read('about.html').toString(), /bsky.app/);
+});
+
+function startWorker(storage, fetch) {
+    const listeners = {};
+    const origin = 'https://example.org';
+    const self = {location: {origin}, addEventListener: (name, handler) => listeners[name] = handler};
+    runInNewContext(read('sw.js').toString(), {
+        self, fetch, crypto, Blob, Response, URL, DecompressionStream,
+        caches: {
+            match: () => storage.entry?.clone(),
+            has: () => !!storage.entry,
+            delete: () => delete storage.entry,
+            open: () => ({keys: () => storage.entry ? [true] : [], put(key, entry) {
+                if (storage.full) throw new DOMException('Full', 'QuotaExceededError');
+                storage.entry = entry;
+            }})
+        }
+    });
+    return {
+        async send(data) {
+            let done, result;
+            listeners.message({data, ports: [{postMessage: value => result = value}], waitUntil: p => done = p});
+            await done;
+            return result;
+        },
+        get(path) {
+            let result;
+            listeners.fetch({request: {url: origin + path, method: 'GET', mode: 'navigate'},
+                respondWith: p => result = p});
+            return result;
+        }
+    };
+}
+
+test('cold start, failed and successful replacements, eviction and removal', async () => {
+    const storage = {};
+    let meta = metadata, payload = packageBytes, downloads = 0;
+    const fetch = url => {
+        if (url === '/library.json') return Response.json(meta);
+        if (typeof url !== 'string') throw Error('Offline');
+        downloads++;
+        return new Response(payload);
+    };
+    let worker = startWorker(storage, fetch);
+    assert.equal((await worker.send('size')).bytes, metadata.bytes);
+    assert.equal(downloads, 0);
+    assert.ok((await worker.send('download')).updated);
+    worker = startWorker(storage, fetch);
+    assert.ok((await worker.send('status')).date);
+    await worker.send('download');
+    assert.equal(downloads, 1);
+    for (const [path, file] of [
+        ['/', 'index.html'], ['/collections/', 'collections/index.html'],
+        ['/tag/At%20Times%20of%20Prayer%20and%20Worship/', 'tag/At Times of Prayer and Worship/index.html'],
+        ['/search?q=test', 'search.html'], ['/other/2.html?occasion=Advent', 'other/2.html'],
+        ['/pagefind/pagefind.js?v=1.6.0', 'pagefind/pagefind.js']
+    ]) assert.equal(await (await worker.get(path)).text(), read(file).toString());
+    assert.equal((await worker.get('/missing')).status, 503);
+    const previous = storage.entry;
+    const replacement = gzipSync(gunzipSync(packageBytes), {level: 1});
+    meta = {...metadata, version: digest(replacement), bytes: replacement.length};
+    payload = replacement.subarray(0, 10);
+    assert.ok((await worker.send('download')).error);
+    payload = Buffer.from(replacement);
+    payload[20] ^= 1;
+    assert.ok((await worker.send('download')).error);
+    storage.full = true;
+    payload = replacement;
+    assert.equal((await worker.send('download')).error, 'QuotaExceededError');
+    assert.equal(storage.entry, previous);
+    assert.equal(await (await worker.get('/')).text(), read('index.html').toString());
+    storage.full = false;
+    assert.ok((await worker.send('download')).updated);
+    assert.equal(storage.entry.headers.get('version'), meta.version);
+    delete storage.entry;
+    assert.ok(!(await worker.send('status')).date);
+    assert.ok((await worker.send('download')).updated);
+    await worker.send('remove');
+    assert.equal(storage.entry, undefined);
+    assert.equal((await worker.get('/')).status, 503);
+});
+
+test('browser opt-in, standalone first launch, reconnect and removal preference', async () => {
+    for (const mode of ['browser', 'standalone', 'apple']) {
+        const controls = {'offline-status': {}, download: {}, 'remove-download': {}};
+        const events = {};
+        const values = new Map([['saved-prayers', 'keep']]);
+        const storage = {getItem: key => values.get(key) ?? null, setItem: (key, value) => values.set(key, value)};
+        const actions = [];
+        let date;
+        const active = {postMessage(action, [port]) {
+            actions.push(action);
+            if (action === 'download') date = new Date().toISOString();
+            if (action === 'remove') date = undefined;
+            port.postMessage({date, bytes: metadata.bytes});
+        }};
+        const navigator = {standalone: mode === 'apple', onLine: true,
+            serviceWorker: {controller: active, ready: {active}}};
+        const launch = () => runInNewContext(read('js/offline.js').toString(), {
+            navigator, localStorage: storage, sessionStorage: storage,
+            matchMedia: () => ({matches: mode === 'standalone'}),
+            window: {caches: {}, DecompressionStream, addEventListener(name, fn) { events[name] = fn; }},
+            document: {getElementById: id => controls[id], addEventListener() {}},
+            MessageChannel, setTimeout, clearTimeout
+        });
+        await launch();
+        if (mode === 'browser') {
+            assert.deepEqual(actions, ['status', 'size']);
+            await controls.download.onclick();
+        }
+        assert.equal(actions.at(-1), 'download');
+        assert.match(controls['offline-status'].textContent, /Available offline/);
+        navigator.onLine = false;
+        await events.offline();
+        assert.equal(actions.at(-1), 'status');
+        navigator.onLine = true;
+        await events.online();
+        assert.equal(actions.at(-1), 'download');
+        await controls['remove-download'].onclick();
+        await launch();
+        assert.equal(actions.at(-1), 'size');
+        assert.equal(values.get('saved-prayers'), 'keep');
+        await controls.download.onclick();
+        assert.equal(actions.at(-1), 'download');
+    }
+});

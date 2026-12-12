@@ -18,6 +18,7 @@ def test_url_parity_passes_with_expected_extra(tmp_path: Path, monkeypatch) -> N
     build_dir.mkdir(parents=True)
     (build_dir / "index.html").write_text("ok", encoding="utf-8")
     (build_dir / "404.html").write_text("not found", encoding="utf-8")
+    (build_dir / "offline.html").write_text("Offline Access", encoding="utf-8")
     (build_dir / "saved.html").write_text("Saved Prayers", encoding="utf-8")
     (build_dir / "collections").mkdir()
     (build_dir / "collections" / "index.html").write_text("books", encoding="utf-8")

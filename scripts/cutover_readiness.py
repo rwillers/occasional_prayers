@@ -22,7 +22,12 @@ PAGEFIND_ENTRY_PATH = ROOT / "_build_pelican" / "pagefind" / "pagefind-entry.jso
 PAGEFIND_QUERY_RESULTS_PATH = (
     ROOT / "migration" / "parity" / "pagefind_query_results.tsv"
 )
-EXPECTED_EXTRA_URLS = {"/404.html", "/collections/index.html", "/saved.html"}
+EXPECTED_EXTRA_URLS = {
+    "/404.html",
+    "/collections/index.html",
+    "/saved.html",
+    "/offline.html",
+}
 EXPECTED_EXTRA_URL_PREFIXES = ("/coe1559/",)
 PYTHON_EXECUTABLE = sys.executable
 
