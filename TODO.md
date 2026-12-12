@@ -1,6 +1,7 @@
 # TODO
 
 Active items:
+- Let each reader choose which Book of Common Prayer (BCP) supplies the default home page collect and all calendar collects. Save the choice locally on their device across visits. Default to ACNA 2019 and support at least TEC 1979 and TEC 1928 as alternatives.
 - Add 1979 collects (traditional and contemporary: http://justus.anglican.org/resources/bcp/formatted_1979.htm).
 - Add 1979 additional prayers (as referenced in the Prayers and Thanksgivings section?: http://justus.anglican.org/resources/bcp/pray&tnx.pdf).
 - Add 1928 collects (http://justus.anglican.org/resources/bcp/1789/Readings1789&1892A.htm).
