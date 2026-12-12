@@ -76,3 +76,26 @@ test('month navigation clamps leap days and crosses year boundaries', () => {
     assert.equal(march.length, 31);
     assert.equal(dateKey(march[30]), '2027-03-31');
 });
+
+test('the seasonal prayer link changes its icon, label and destination together', async () => {
+    globalThis.document = {getElementById: () => ({textContent: '{}'})};
+    const {renderSeason} = await import('../js/calendar-view.js').finally(() => {
+        delete globalThis.document;
+    });
+    const span = {};
+    const path = {setAttribute(name, value) { this[name] = value; }};
+    const link = {querySelector: selector => ({span, path})[selector]};
+    const seasons = new Set();
+    for (let day = 1; day <= 365; day++) {
+        seasons.add(calendarFor(new Date(2026, 0, day, 12)).season);
+    }
+    const icons = new Set();
+    for (const season of seasons) {
+        renderSeason(link, season);
+        assert.equal(span.textContent, 'Prayers for ' + season);
+        assert.equal(link.href, '/tag/' + encodeURIComponent(season) + '/');
+        assert.match(path.d, /^M/, season);
+        icons.add(path.d);
+    }
+    assert.equal(icons.size, seasons.size);
+});
