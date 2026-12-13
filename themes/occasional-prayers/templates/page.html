@@ -43,7 +43,7 @@
     <button id="expand" aria-label="Enter reading mode" title="Reading mode">
         <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg>
     </button>
-    <h1 data-pagefind-body data-pagefind-meta="title">{% if section_key == 'acna2019collects' and page.title.startswith('Proper ') and ' (' in page.title %}{{ page.title.split(' (')[0] }} <span class="proper-date">({{ page.title.split(' (', 1)[1] }}</span>{% else %}{{ page.title }}{% endif %}</h1>
+    <h1 data-pagefind-body data-pagefind-meta="title">{% if (section_key == 'acna2019collects' or section_key.startswith('tec1979collects-')) and page.title.startswith('Proper ') and ' (' in page.title %}{{ page.title.split(' (')[0] }} <span class="proper-date">({{ page.title.split(' (', 1)[1] }}</span>{% else %}{{ page.title }}{% endif %}</h1>
     <div class="imprint">
         <a href="{{ url_prefix }}/{{ section_key }}/" data-pagefind-filter="collection" data-pagefind-meta="edition">{{ source }}</a>
         {% if page.metadata.get('attribution') %}<em data-pagefind-meta="attribution">{{ page.metadata.attribution }}</em>{% endif %}

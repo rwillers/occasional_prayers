@@ -1,13 +1,13 @@
             <div class="books">
                 {% for title, keys in [
-                    ('Book of Common Prayer',['acna2019','acna2019collects','coe1559','coe1662','coi2004','tec1928','tec1979']),
+                    ('Book of Common Prayer',['acna2019','acna2019collects','coe1559','coe1662','coi2004','tec1928','tec1979','tec1979collects-traditional','tec1979collects-contemporary']),
                     ('Parish Prayers',['parish-year','parish-occasions','parish-sacraments','parish-intercessory','parish-devotional','parish-supplementary']),
                     ('Other collections',['potec','davidtaylor','other'])] %}
                     <div>
                         <h{{ level }}>{{ title }}</h{{ level }}>
                         {% for key in keys %}
                             {% for item in sections if item.url.split('/')[0] == key %}
-                                <a href="{{ url_prefix }}/{{ item.url | replace('index.html','') }}" title="{{ item.title }}">{{ item.title.split(' — ')[-1] if key.startswith('parish-') else ('ACNA (2019) — ' ~ item.title.split(' — ')[-1] if key.startswith('acna') else item.title.split(' — ')[0]) }}</a>
+                                <a href="{{ url_prefix }}/{{ item.url | replace('index.html','') }}" title="{{ item.title }}">{{ item.short_title if key.startswith('tec1979collects-') else item.title.split(' — ')[-1] if key.startswith('parish-') else ('ACNA (2019) — ' ~ item.title.split(' — ')[-1] if key.startswith('acna') else item.title.split(' — ')[0]) }}</a>
                             {% endfor %}
                         {% endfor %}
                     </div>

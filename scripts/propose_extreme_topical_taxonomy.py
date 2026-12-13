@@ -57,6 +57,8 @@ DEFAULT_PAGE_PATHS = [
     "tag",
     "tec1928",
     "tec1979",
+    "tec1979collects-traditional",
+    "tec1979collects-contemporary",
 ]
 EXTRA_AUDIT_FILES = ["index.md", "404.md"]
 

@@ -14,7 +14,7 @@
             <select aria-label="Filter by collection" id="edition">
                 <option value="">All collections</option>
                 {% for key, source in page.compat_section_sources|dictsort if key != 'tag' %}
-                <option value="{{ source.title|e }}">{{ source.short_title ~ ' — ' ~ source.title.split(' — ')[-1] if key.startswith('acna') else source.title.split(' — ')[0] if key.startswith(('coe','coi','tec')) else source.title }}</option>
+                <option value="{{ source.title|e }}">{{ source.short_title if key.startswith('tec1979collects-') else source.short_title ~ ' — ' ~ source.title.split(' — ')[-1] if key.startswith('acna') else source.title.split(' — ')[0] if key.startswith(('coe','coi','tec')) else source.title }}</option>
                 {% endfor %}
             </select>
         </div>

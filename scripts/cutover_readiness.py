@@ -29,7 +29,11 @@ EXPECTED_EXTRA_URLS = {
     "/calendar.html",
     "/offline.html",
 }
-EXPECTED_EXTRA_URL_PREFIXES = ("/coe1559/",)
+EXPECTED_EXTRA_URL_PREFIXES = (
+    "/coe1559/",
+    "/tec1979collects-traditional/",
+    "/tec1979collects-contemporary/",
+)
 PYTHON_EXECUTABLE = sys.executable
 
 

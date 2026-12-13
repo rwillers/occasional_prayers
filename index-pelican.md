@@ -11,6 +11,8 @@ section_refs:
     - coi2004
     - tec1928
     - tec1979
+    - tec1979collects-traditional
+    - tec1979collects-contemporary
     - potec
     - parish-year
     - parish-occasions
