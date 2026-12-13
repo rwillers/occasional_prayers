@@ -172,3 +172,19 @@ test('calendar shares the home page data and all prayer links resolve offline', 
         read('tag/' + season + '/index.html');
     }
 });
+
+test('published language links pair all TEC 1979 collects without beta modernization', () => {
+    for (const [current, other] of [['Traditional', 'Contemporary'], ['Contemporary', 'Traditional']]) {
+        for (let id = 1; id <= 158; id++) {
+            const html = read('tec1979collects-' + current.toLowerCase() + '/' + id + '.html').toString();
+            assert.match(html, /data-language-modernization="false"/);
+            assert.doesNotMatch(html, /language-modernization" class|toggleLanguageModern/);
+            assert.ok(html.includes('aria-current="page">' + current + '</span>'));
+            assert.ok(html.includes('href="/tec1979collects-' + other.toLowerCase() + '/' + id + '.html">' + other + '</a>'));
+        }
+    }
+    const prayer = read('tec1979/84.html').toString();
+    assert.match(prayer, /data-language-modernization="true"/);
+    assert.match(prayer, /id="toggleLanguageModern"/);
+    assert.doesNotMatch(prayer, /published-language/);
+});

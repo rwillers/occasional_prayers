@@ -37,7 +37,7 @@
     }
 
     const prayerLinks = [
-        '.suggestions a:has(small)', '#matches a', '.collection-index .entry', '.topic-row', '.turns a',
+        '.suggestions a:has(small)', '#matches a', '.collection-index .entry', '.topic-row', '.turns a', '#published-language a',
         '#saved .topics a', '#recent .topics a', '#collect', '#observances a', '.day-list a'
     ].join(', ');
     document.addEventListener('click', event => {

@@ -50,6 +50,8 @@ PAGE_PATHS = [
     "tag",
     "tec1928",
     "tec1979",
+    "tec1979collects-traditional",
+    "tec1979collects-contemporary",
 ]
 PAGE_EXCLUDES: list[str] = []
 IGNORE_FILES = ["**/.DS_Store", "AGENTS.md", "README.md", "TODO.md"]

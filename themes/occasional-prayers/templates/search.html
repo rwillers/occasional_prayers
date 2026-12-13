@@ -14,7 +14,14 @@
             <select aria-label="Filter by collection" id="edition">
                 <option value="">All collections</option>
                 {% for key, source in page.compat_section_sources|dictsort if key != 'tag' %}
-                <option value="{{ source.title|e }}">{{ source.short_title ~ ' — ' ~ source.title.split(' — ')[-1] if key.startswith('acna') else source.title.split(' — ')[0] if key.startswith(('coe','coi','tec')) else source.title }}</option>
+                {% set parts = source.title.split(' — ') %}
+                {% if key.startswith(('acna', 'tec1979')) %}
+                    {% set book = source.short_title if key.startswith('acna') else 'TEC 1979' %}
+                    {% set label = book ~ ' — ' ~ parts[-1] %}
+                {% else %}
+                    {% set label = parts[0] if key.startswith(('coe','coi','tec')) else source.title %}
+                {% endif %}
+                <option value="{{ source.title|e }}">{{ label }}</option>
                 {% endfor %}
             </select>
         </div>

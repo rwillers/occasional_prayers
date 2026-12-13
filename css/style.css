@@ -166,14 +166,14 @@ button.current {
 	color: var(--body-color);
 }
 
-.button-group button:first-child {
+.button-group :is(button, .button):first-child {
 	margin-left: 0;
 	margin-right: 0;
 	border-top-right-radius: 0;
 	border-bottom-right-radius: 0;
 }
 
-.button-group button:last-child {
+.button-group :is(button, .button):last-child {
 	margin-left: 0;
 	border-left: none;
 	border-top-left-radius: 0;
