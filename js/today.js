@@ -1,5 +1,5 @@
 import {calendarFor} from './calendar.js';
-import {links, nameFor, collectPath, renderSeason, renderRelated, followToday} from './calendar-view.js';
+import {links, nameFor, collectFor, renderSeason, renderRelated, followToday} from './calendar-view.js';
 
 const get = id => document.getElementById(id);
 function render(date) {
@@ -12,15 +12,16 @@ function render(date) {
     feast.hidden = !observed.length;
     feast.textContent = observed.length ? nameFor(collect) : '';
     const primary = get('collect');
-    primary.href = collectPath(collect);
-    primary.title = daily.title;
-    primary.setAttribute('aria-label', 'Collect of the Day, ' + daily.title);
+    const target = collectFor(collect);
+    primary.href = '/' + target.url;
+    primary.title = target.title;
+    primary.setAttribute('aria-label', 'Collect of the Day, ' + target.title);
 
     const also = get('also-today');
     also.replaceChildren();
     for (const id of observed.slice(1)) {
         const link = document.createElement('a');
-        link.href = collectPath(id);
+        link.href = '/' + collectFor(id).url;
         link.textContent = nameFor(id);
         also.append('Also today · ', link);
     }
@@ -32,3 +33,8 @@ function render(date) {
 }
 
 followToday(render);
+
+window.addEventListener('pageshow', event => {
+    if (event.persisted) render(new Date());
+});
+window.addEventListener('storage', () => render(new Date()));

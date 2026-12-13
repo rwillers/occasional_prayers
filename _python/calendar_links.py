@@ -65,6 +65,29 @@ ADDITIONAL = {
 }
 
 
+# ACNA file ID to BCP 1979 file ID. Both language editions share numbering.
+# Use the corresponding Christmas night, Christmas day and Easter day texts.
+# World Mission Sunday (20) has no dedicated 1979 proper.
+TEC_IDS = {
+    **dict(zip(range(1, 15), [1, 2, 3, 4, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15])),
+    15: 90,
+    **{i: i for i in range(16, 20)},
+    **{i: i - 1 for i in range(21, 35)},  # Last Epiphany through Holy Saturday
+    37: 36,
+    **{i: i - 2 for i in range(39, 51)},  # Easter week through Ascension
+    51: 50,
+    52: 51,
+    **{i: i - 1 for i in range(54, 80)},  # Trinity through Proper 25
+    80: 112,
+    **{i: i - 2 for i in range(81, 90)},
+    90: 9,
+    **{i: i - 3 for i in range(91, 103)},
+    **{i: i - 2 for i in range(103, 115)},
+    115: 143,
+    117: 150,
+}
+
+
 def calendar_links(pages):
     by_path = {p.url.removesuffix(".html"): p for p in pages}
     links = {}
@@ -78,6 +101,15 @@ def calendar_links(pages):
         ]
         links[number] = {
             "title": collect.title,
+            "versions": {
+                edition: {"url": page.url, "title": page.title}
+                for edition in (
+                    "tec1979collects-traditional",
+                    "tec1979collects-contemporary",
+                )
+                if number in TEC_IDS
+                and (page := by_path.get(f"{edition}/{TEC_IDS[number]}"))
+            },
             "related": [
                 [
                     by_path[path].url,

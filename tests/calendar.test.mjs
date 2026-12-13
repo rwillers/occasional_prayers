@@ -99,3 +99,46 @@ test('the seasonal prayer link changes its icon, label and destination together'
     }
     assert.equal(icons.size, seasons.size);
 });
+
+test('daily collect choice is explicit, persistent and falls back by language', async t => {
+    const {preferredCollect, setupPreference} = await import('../js/collect-preference.js');
+    const traditional = 'tec1979collects-traditional';
+    const contemporary = 'tec1979collects-contemporary';
+    const versions = {
+        [traditional]: {url: traditional + '/36.html'},
+        [contemporary]: {url: contemporary + '/36.html'}
+    };
+    const entry = {title: 'Easter Day', versions};
+    const current = () => preferredCollect(entry, 37).url;
+    const saved = new Map();
+    const status = {};
+    const globals = {
+        localStorage: {getItem: key => saved.get(key), setItem: (key, value) => saved.set(key, value)},
+        document: {getElementById: () => status},
+        window: new EventTarget()
+    };
+    for (const [name, value] of Object.entries(globals)) {
+        const original = Object.getOwnPropertyDescriptor(globalThis, name);
+        Object.defineProperty(globalThis, name, {value, configurable: true});
+        t.after(() => {
+            if (original) Object.defineProperty(globalThis, name, original);
+            else delete globalThis[name];
+        });
+    }
+    const button = Object.assign(new EventTarget(), {tagName: 'BUTTON', value: traditional});
+    setupPreference(button);
+    assert.equal(current(), 'acna2019collects/37.html');
+    button.dispatchEvent(new Event('click'));
+    assert.equal(current(), traditional + '/36.html');
+    assert.equal(button.hidden, true);
+    const picker = Object.assign(new EventTarget(), {tagName: 'SELECT'});
+    setupPreference(picker);
+    assert.equal(picker.value, traditional);
+    picker.value = contemporary;
+    picker.dispatchEvent(new Event('change'));
+    assert.equal(current(), contemporary + '/36.html');
+    delete versions[contemporary];
+    assert.equal(current(), traditional + '/36.html');
+    delete versions[traditional];
+    assert.equal(current(), 'acna2019collects/37.html');
+});

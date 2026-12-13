@@ -224,3 +224,19 @@ button.current {
 	}
 
 }
+
+.collect-setting {
+    margin-bottom: 1rem;
+    color: var(--muted);
+    font: 15px/1.5 var(--header-font-family);
+}
+.collect-setting #collect-default {
+    max-width: 100%;
+    border: 0;
+    padding: 6px 0;
+    background: transparent;
+    color: var(--wine);
+    font: inherit;
+    cursor: pointer;
+}
+.collect-setting #collect-default:hover { text-decoration: underline; }
