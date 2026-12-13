@@ -143,6 +143,13 @@ def generate(directory):
         if titles[title] > 1:
             title += f" ({occurrences[title]})"
         for rite, (_, _, body) in zip(RITES.values(), pair):
+            # BCP Online, holydayst.html line 53, drops the final e in "thee".
+            if rite == "Traditional" and title == "Saint Stephen (December 26)":
+                body = body.replace(
+                    "We give the thanks, O Lord of glory,",
+                    "We give thee thanks, O Lord of glory,",
+                    1,
+                )
             path = Path(f"tec1979collects-{rite.lower()}") / f"{n}.md"
             markdown = f"""---
 title: {json.dumps(title, ensure_ascii=False)}

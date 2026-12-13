@@ -72,3 +72,9 @@ def test_paired_pages_and_existing_topics():
         assert pages[152][0]["tags"] == ["Various Occasions", "Creation"]
         editions.append(pages)
     assert editions[0] == editions[1]
+
+
+def test_saint_stephen_openings():
+    for rite, pronoun in (("traditional", "thee"), ("contemporary", "you")):
+        prayer = (ROOT / f"tec1979collects-{rite}/85.md").read_text()
+        assert f"We give {pronoun} thanks, O Lord of glory," in prayer
