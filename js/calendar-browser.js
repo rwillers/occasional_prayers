@@ -1,5 +1,6 @@
+import {setupPreference} from './collect-preference.js';
 import {calendarFor, dateKey, selectedDate, changeMonth, monthDays} from './calendar.js';
-import {links, nameFor, collectPath, renderSeason, renderRelated, followToday} from './calendar-view.js';
+import {links, nameFor, collectFor, renderSeason, renderRelated, followToday} from './calendar-view.js';
 
 const get = id => document.getElementById(id);
 const days = get('days'), month = get('month'), year = get('year');
@@ -45,8 +46,9 @@ function renderSelection(date) {
     for (const id of [collect, ...observed.slice(1)]) {
         const row = document.createElement('div');
         const link = document.createElement('a');
-        link.href = collectPath(id);
-        link.textContent = links[id].title;
+        const target = collectFor(id);
+        link.href = '/' + target.url;
+        link.textContent = target.title;
         row.append(id === collect ? 'Collect of the Day' : 'Also observed', link);
         results.append(row);
         if (!observed.length || !links[id].related.length) continue;
@@ -138,3 +140,4 @@ days.onkeydown = event => {
 };
 window.addEventListener('popstate', render);
 followToday(render);
+setupPreference(get('collect-default'), () => renderSelection(selected));

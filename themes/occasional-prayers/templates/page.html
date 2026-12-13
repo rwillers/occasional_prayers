@@ -51,6 +51,13 @@
         {% if page.metadata.get('attribution') %}<em data-pagefind-meta="attribution">{{ page.metadata.attribution }}</em>{% endif %}
     </div>
     <div class="passage" data-pagefind-body>{{ page.content }}<span data-pagefind-meta="source" hidden>{{ short }}</span></div>
+    {% if paired or section_key == 'acna2019collects' %}
+    <div class="collect-setting" data-pagefind-ignore="all">
+        <button id="collect-default" value="{{ section_key }}" hidden>Use {{ '1979 ' ~ section_key.split('-')[-1]|capitalize if paired else 'ACNA 2019' }} collects by default</button>
+        <span id="collect-status" role="status"></span>
+    </div>
+    <script type="module" src="{{ url_prefix }}/js/collect-page.js"></script>
+    {% endif %}
     <div class="tools">
     <div id="format-controls" class="format-controls" data-pagefind-ignore="all"{% if not paired %} hidden{% endif %}>
         {% if paired %}

@@ -1,3 +1,4 @@
+import {preferredCollect} from './collect-preference.js';
 export const links = JSON.parse(document.getElementById('calendar-links').textContent);
 const names = {
     10: 'The Epiphany', 11: 'The Baptism of Our Lord', 20: 'World Mission Sunday',
@@ -5,7 +6,7 @@ const names = {
     52: 'The Day of Pentecost', 84: 'Christ the King', 90: 'The Holy Name of Jesus'
 };
 export const nameFor = id => names[id] || links[id].title.split(' (')[0];
-export const collectPath = id => '/acna2019collects/' + id + '.html';
+export const collectFor = id => preferredCollect(links[id], id);
 
 // Single-stroke outlines share the Advent candle's 20 × 24 viewBox.
 const seasonIcons = {

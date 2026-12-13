@@ -28,6 +28,16 @@
             {{ season_link() }}
             <div id="prayers"></div>
         </div>
+        <div class="collect-setting">
+            <label>Collects from
+                <select id="collect-default">
+                    <option value="acna2019collects">ACNA 2019</option>
+                    <option value="tec1979collects-traditional">Episcopal 1979 — Traditional</option>
+                    <option value="tec1979collects-contemporary">Episcopal 1979 — Contemporary</option>
+                </select>
+            </label>
+            <span id="collect-status" role="status"></span>
+        </div>
     </div>
     <div class="conventions">{{ divider() }}{{ page.content }}</div>
 </div>
