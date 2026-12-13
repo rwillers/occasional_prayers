@@ -352,8 +352,10 @@
         return false;
     }
 
+    const alternate = document.querySelector("#published-language a");
+    const params = new URLSearchParams(location.search);
     const state = {
-        pronoun: "m",
+        pronoun: alternate && params.get("pronoun") === "f" ? "f" : "m",
         modernized: false,
     };
 
@@ -367,6 +369,13 @@
         modernizationEligible && hasModernizationCandidate(rawContent);
 
     function syncControlState() {
+        if (alternate) {
+            const target = new URL(alternate.href);
+            if (params.has("occasion")) target.searchParams.set("occasion", params.get("occasion"));
+            if (hasPronounTargets && state.pronoun === "f") target.searchParams.set("pronoun", "f");
+            else target.searchParams.delete("pronoun");
+            alternate.href = target.href;
+        }
         if (toggleM && toggleF) {
             toggleM.classList.toggle("current", state.pronoun === "m");
             toggleF.classList.toggle("current", state.pronoun === "f");
@@ -405,7 +414,7 @@
         languageControl.hidden = !showLanguageControl;
     }
     if (controls) {
-        controls.hidden = !(showPronounControl || showLanguageControl);
+        controls.hidden = !(alternate || showPronounControl || showLanguageControl);
     }
 
     if (showPronounControl && toggleF && toggleM) {

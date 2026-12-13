@@ -44,7 +44,7 @@
     margin: 0;
 }
 .tools { border-top: 1px solid var(--rule); padding-top: 20px; }
-.tools button, #more {
+.tools button, .tools .button, #more {
     font: 500 15px var(--header-font-family);
     padding: 0 13px;
     min-height: 42px;
@@ -52,11 +52,13 @@
     background: var(--field);
     border-color: var(--rule);
 }
-.tools button:hover, #more:hover { background: var(--band); }
-.tools button.current, .tools button.current:hover { background: #792b3d; color: #fff; border-color: #792b3d; }
+.tools button:hover, .tools a.button:hover, #more:hover { background: var(--band); }
+.tools .button-group .current { background: #792b3d; color: #fff; border-color: #792b3d; }
 .tools button:disabled { opacity: .55; cursor: default; }
 .format-control-label { font-size: 14px; }
 .tools .button-group { display: flex; }
+.tools .button-group .button { display: inline-flex; align-items: center; box-sizing: border-box; }
+.tools .button-group span.current { cursor: default; }
 .actions { margin-left: auto; flex-wrap: wrap; }
 #save[hidden] { display: none; }
 #save[aria-pressed="true"] svg { fill: currentColor; }
@@ -135,7 +137,7 @@
 .refine .field { flex: 2 1 255px; padding: 0 12px; gap: 9px; min-width: 0; font: 16px var(--header-font-family); }
 .refine select { flex: 1 1 150px; }
 .refine select, .listing-bar select { min-width: 0; text-overflow: ellipsis; color: var(--ink); background-color: var(--field); font: 16px var(--header-font-family); min-height: 46px; }
-.refine select, .listing-bar select, .field, .tools .button-group button:not(.current), #more { border-color: color-mix(in srgb, var(--muted) 72%, var(--field)); }
+.refine select, .listing-bar select, .field, .tools .button-group :is(button, .button):not(.current), #more { border-color: color-mix(in srgb, var(--muted) 72%, var(--field)); }
 #reset-topic { background: transparent; color: var(--wine); border: none; padding: 6px 0; font-size: 15px; text-decoration: underline; text-underline-offset: .2em; }
 .recovery { margin-top: 40px; }
 .recovery .topics a { gap: 8px; }

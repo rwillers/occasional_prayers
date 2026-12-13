@@ -39,6 +39,20 @@ test('installed navigation and reading work with the offline library', async t =
     await page.goto('/offline.html');
     await page.waitForFunction(() => sessionStorage.getItem('offline-checked'));
     await context.setOffline(true);
+
+    await page.goto('/tec1979collects-traditional/');
+    await click('.entry[href="/tec1979collects-traditional/115.html"]');
+    await click('#toggleF');
+    await click('#published-language a');
+    assert.equal(await find('#published-language .current').innerText(), 'Contemporary');
+    assert.equal(await find('#save').getAttribute('data-path'), '/tec1979collects-contemporary/115.html');
+    assert.match(await find('.passage').innerText(), /your holy martyr Name.*remember her/);
+    await click('#toggleM');
+    await click('#published-language a');
+    assert.match(await find('.passage').innerText(), /thy holy martyr Name.*remember him/);
+    await click('#return');
+    await page.waitForURL('**/tec1979collects-traditional/');
+
     await page.goto('/acna2019/1.html');
     assert.equal(await find('#return').getAttribute('href'), '/acna2019/');
     await click('#save');
