@@ -15,8 +15,8 @@
                 <option value="">All collections</option>
                 {% for key, source in page.compat_section_sources|dictsort if key != 'tag' %}
                 {% set parts = source.title.split(' — ') %}
-                {% if key.startswith(('acna', 'tec1979')) %}
-                    {% set book = source.short_title if key.startswith('acna') else 'TEC 1979' %}
+                {% if key.startswith(('acna', 'tec1928', 'tec1979')) %}
+                    {% set book = source.short_title if key.startswith('acna') else 'TEC ' ~ key[3:7] %}
                     {% set label = book ~ ' — ' ~ parts[-1] %}
                 {% else %}
                     {% set label = parts[0] if key.startswith(('coe','coi','tec')) else source.title %}
