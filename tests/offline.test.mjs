@@ -201,3 +201,23 @@ test('1928 retains the book order, traditional seasons and OP formatting control
     assert.ok(saint.includes('[Saint <em>N.</em>]'));
     assert.ok(read('tec1928collects/107.html').toString().includes('grant <em>him</em> an entrance'));
 });
+
+test('1979 additional prayers retain order, related collects and editable fields', () => {
+    const index = read('tec1979/index.html').toString();
+    const ids = [...index.matchAll(/class="entry" href="\/tec1979\/(\d+)\.html"/g)];
+    assert.deepEqual(ids.map(m => Number(m[1])), Array.from({length: 163}, (_, i) => i + 1));
+    for (const rite of ['traditional', 'contemporary']) {
+        for (const id of [135, 136, 143, 144, 145, 151, 157, 158]) {
+            const path = 'tec1979collects-' + rite + '/' + id + '.html';
+            assert.ok(index.includes('href="../' + path + '"'));
+            assert.ok(read(path).length);
+        }
+    }
+    const vigil = read('tec1979/105.html').toString();
+    assert.equal(vigil.split('<em>brother</em> <em>N.</em></strong>').length - 1, 5);
+    assert.match(read('tec1979/85.html').toString(), /restore <em>him<\/em> to health/);
+    assert.match(read('tec1979/94.html').toString(), /where he lives and reigns/);
+    assert.match(read('tec1979/102.html').toString(), /Good Lord, deliver <em>him<\/em>/);
+    assert.match(read('tec1979/142.html').toString(), /we thine unworthy servants/);
+    assert.match(read('tec1979/163.html').toString(), /we your unworthy servants/);
+});

@@ -6,6 +6,12 @@
     <h1>{{ parts[-1] }}</h1>
     {% if parts|length > 1 %}<div class="imprint">{{ parts[0] }}</div>{% endif %}
     {% if page.metadata.get('tagline') %}<p class="note">{{ page.metadata.tagline }}</p>{% endif %}
+    {% if page.metadata.get("related_heading") %}
+    <details>
+        <summary>{{ page.metadata.related_heading }}</summary>
+        {{ page.content }}
+    </details>
+    {% endif %}
     {% set groups = page.groups|default([]) %}
     <div class="listing-bar">
         <span>{{ page.section_children|default([])|length }} prayers</span>

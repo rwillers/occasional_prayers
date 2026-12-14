@@ -23,6 +23,7 @@ PAGEFIND_QUERY_RESULTS_PATH = (
     ROOT / "migration" / "parity" / "pagefind_query_results.tsv"
 )
 EXPECTED_EXTRA_URLS = {
+    *(f"/tec1979/{n}.html" for n in range(85, 164)),
     "/404.html",
     "/collections/index.html",
     "/saved.html",
