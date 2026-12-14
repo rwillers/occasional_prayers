@@ -14,6 +14,13 @@ The Urubu -> Pelican + PageFind migration was completed on 2026-02-15.
 - `_build_pelican/`: generated output from Pelican.
 - `migration/`: migration artifacts, reports, and taxonomy decision records.
 
+## Editing prayer text
+
+- Write a personal name as `*N.*`, an optional name as `\[*N.*\]`, and two names as `*N.* and *N.*`. The reader replaces the entire emphasized token with “Name”. Keep sentence punctuation outside it, as in `*N.*. Relieve`.
+- Use `…` for a place, institution, object or other open blank. Markdown can interpret underscores as emphasis. Preserve pauses and abbreviated quotations.
+- For a single person, emphasize each applicable `*he*`, `*him*`, `*his*`, `*himself*`, `*brother*` or `*son*` separately. Check both settings in context. Leave references to Christ and other people unmarked.
+- Follow the collection’s practice for Amen. In ACNA 2019 use `**Amen.**`. Preserve historical spellings.
+
 ## Local Development
 
 ### Prerequisites

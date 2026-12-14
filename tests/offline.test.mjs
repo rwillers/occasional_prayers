@@ -214,8 +214,10 @@ test('1979 additional prayers retain order, related collects and editable fields
         }
     }
     const vigil = read('tec1979/105.html').toString();
-    assert.equal(vigil.split('<em>brother</em> <em>N.</em></strong>').length - 1, 5);
+    assert.equal(vigil.split('<em>brother</em> <em>N.</em>.</strong>').length - 1, 5);
     assert.match(read('tec1979/85.html').toString(), /restore <em>him<\/em> to health/);
+    assert.ok(read('tec1979/89.html').toString().includes('child <em>N.</em>. Relieve'));
+    assert.ok(read('tec1979/104.html').toString().includes('servant <em>N.</em>. Acknowledge'));
     assert.match(read('tec1979/94.html').toString(), /where he lives and reigns/);
     assert.match(read('tec1979/102.html').toString(), /Good Lord, deliver <em>him<\/em>/);
     assert.match(read('tec1979/142.html').toString(), /we thine unworthy servants/);

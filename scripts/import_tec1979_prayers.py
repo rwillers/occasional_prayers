@@ -30,6 +30,9 @@ def read(path):
 
 
 def personal(body):
+    # The name field consumes the abbreviation point. Keep a sentence stop
+    # before the next sentence or at the end of a bold vigil response.
+    body = re.sub(r"\bN\.(?= [A-Z]|\*\*$)", "N..", body, flags=re.M)
     return re.sub(
         r"\b(?:he|him|his|brother)\b|\bN\.",
         r"*\g<0>*",
@@ -108,7 +111,7 @@ def dying(path):
     vigil = rest.split("Reception of the Body")[0].strip()
     vigil = vigil.replace(" Receive, O Lord", "\n\nReceive, O Lord").replace(
         " Into your hands, O Lord, we commend our brother (sister) N. ",
-        "<br>\n__Into your hands, O Lord, we commend our brother (sister) N.__\n\n",
+        "<br>\n**Into your hands, O Lord, we commend our brother (sister) N.**\n\n",
     )
     yield "Prayers for a Vigil", [DYING], personal(vigil)
 
