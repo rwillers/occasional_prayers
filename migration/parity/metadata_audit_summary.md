@@ -1,7 +1,7 @@
 # Metadata Audit Summary
 
-- Markdown files audited: `2940`
-- Distinct front matter keys: `13`
+- Markdown files audited: `3019`
+- Distinct front matter keys: `14`
 - Distinct layout values: `7`
 - Total issues: `1`
 
@@ -9,7 +9,7 @@
 - `calendar`: 1
 - `home`: 2
 - `index`: 19
-- `page`: 2915
+- `page`: 2994
 - `saved`: 1
 - `search`: 1
 - `tag`: 1

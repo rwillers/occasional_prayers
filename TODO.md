@@ -1,9 +1,5 @@
 # TODO
 
-## Active items
-
-- [ ] Check the 1979 [Prayers and Thanksgivings](http://justus.anglican.org/resources/bcp/pray&tnx.pdf) for references to additional prayers and add any missing from the collection.
-
 ## Future site improvements
 
 - [ ] **Editorial notes** (medium priority) — Explain the calendar conventions, language modernization, and source abbreviations on the About page.

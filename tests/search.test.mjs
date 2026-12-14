@@ -60,3 +60,13 @@ test('the 1928 collects have their own collection and searchable pre-Lenten Sund
         assert.ok(books.includes('>TEC (1928) — ' + label + '</a>'));
     }
 });
+
+test('1979 occasional prayers include the pastoral offices in search', async t => {
+    t.mock.method(globalThis, 'fetch', async url => new Response(await readFile(new URL(url))));
+    await pagefind.options({baseUrl: '/'});
+    const edition = 'The Episcopal Church (US, 1979) — Occasional Prayers';
+    assert.equal((await pagefind.filters()).collection[edition], 163);
+    const {results} = await pagefind.search('commendatory', {filters: {collection: edition}});
+    const pages = await Promise.all(results.map(result => result.data()));
+    assert.ok(pages.some(page => page.url === '/tec1979/104.html'));
+});

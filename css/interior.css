@@ -81,6 +81,9 @@
 .directory.library h2 { font-size: 24px; margin-bottom: 12px; }
 .library .books a { padding: 13px 0; border-bottom: 1px solid var(--rule); font-size: 20px; }
 .catalog .note { color: var(--muted); margin: 12px 0; font-size: 18px; }
+.collection-index summary { color: var(--wine); cursor: pointer; padding-block: 8px; }
+.collection-index details li { margin-block: .5em; }
+.collection-index details a { text-decoration: underline; }
 .listing-bar { justify-content: space-between; margin-top: 20px; padding: 0 0 15px; border-bottom: 1px solid var(--rule); }
 .listing-bar select { max-width: 60%; font: inherit; color: var(--ink); border: 1px solid var(--rule); background-color: var(--field); min-height: 44px; padding: 0 10px; text-overflow: ellipsis; }
 .catalog section { scroll-margin-top: 26px; }
