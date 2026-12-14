@@ -19,12 +19,13 @@
         { pattern: /<em>he<\/em>/gi, key: "sub", value: "he" },
         { pattern: /<em>himself<\/em>/gi, key: "ref", value: "himself" },
         { pattern: /<em>brother<\/em>/gi, key: "rel", value: "brother" },
+        { pattern: /<em>son<\/em>/g, key: "child", value: "son" },
     ];
 
     const PRONOUN_FORMS = {
-        m: { obj: "him", pos: "his", sub: "he", ref: "himself", rel: "brother" },
-        f: { obj: "her", pos: "her", sub: "she", ref: "herself", rel: "sister" },
-        p: { obj: "them", pos: "their", sub: "they", ref: "themselves", rel: "siblings" },
+        m: { obj: "him", pos: "his", sub: "he", ref: "himself", rel: "brother", child: "son" },
+        f: { obj: "her", pos: "her", sub: "she", ref: "herself", rel: "sister", child: "daughter" },
+        p: { obj: "them", pos: "their", sub: "they", ref: "themselves", rel: "siblings", child: "children" },
     };
 
     const MODERNIZATION_PHRASE_REPLACEMENTS = {
@@ -276,9 +277,7 @@
     }
 
     function applyNamePlaceholders(html) {
-        let text = html.replace(/[_]{2,}/g, '<span class="placeholder">Name</span>');
-        text = text.replace(/<em>N\.<\/em>/g, '<span class="placeholder">Name</span>');
-        return text;
+        return html.replace(/<em>N\.<\/em>/g, '<span class="placeholder">Name</span>');
     }
 
     function tagPronounTargets(html) {
@@ -360,8 +359,8 @@
     };
 
     const rawContent = prayerContent.innerHTML;
-    const hasPronounTargets = /<em>(him|his|he|himself|brother)<\/em>/i.test(rawContent);
-    const taggedContent = hasPronounTargets ? tagPronounTargets(rawContent) : rawContent;
+    const taggedContent = tagPronounTargets(rawContent);
+    const hasPronounTargets = taggedContent !== rawContent;
     const baseTemplateHTML = applyNamePlaceholders(taggedContent);
 
     const modernizationEligible = pageRoot.dataset.languageModernization === "true";
