@@ -37,6 +37,7 @@ DEFAULT_PAGE_PATHS = [
     "potec",
     "tag",
     "tec1928",
+    "tec1928collects",
     "tec1979",
     "tec1979collects-traditional",
     "tec1979collects-contemporary",

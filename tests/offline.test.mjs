@@ -188,3 +188,16 @@ test('published language links pair all TEC 1979 collects without beta moderniza
     assert.match(prayer, /id="toggleLanguageModern"/);
     assert.doesNotMatch(prayer, /published-language/);
 });
+
+test('1928 retains the book order, traditional seasons and OP formatting controls', () => {
+    const index = read('tec1928collects/index.html').toString();
+    assert.match(index, /<h2>Pre-Lenten Season<\/h2>/);
+    assert.match(index, /<h2>Trinity Season<\/h2>/);
+    const ids = [...index.matchAll(/class="entry" href="\/tec1928collects\/(\d+)\.html"/g)];
+    assert.deepEqual(ids.map(m => Number(m[1])), Array.from({length: 107}, (_, i) => i + 1));
+    const saint = read('tec1928collects/99.html').toString();
+    assert.match(saint, /data-language-modernization="true"/);
+    assert.doesNotMatch(saint, /published-language/);
+    assert.ok(saint.includes('[Saint <em>N.</em>]'));
+    assert.ok(read('tec1928collects/107.html').toString().includes('grant <em>him</em> an entrance'));
+});

@@ -44,3 +44,19 @@ test('TEC 1979 collection labels distinguish occasional prayers and both rites',
         for (const label of labels) assert.ok(html.includes('>TEC (1979) — ' + label + '</a>'));
     }
 });
+
+test('the 1928 collects have their own collection and searchable pre-Lenten Sundays', async t => {
+    t.mock.method(globalThis, 'fetch', async url => new Response(await readFile(new URL(url))));
+    await pagefind.options({baseUrl: '/'});
+    const edition = 'The Episcopal Church (US, 1928) — Collects';
+    assert.equal((await pagefind.filters()).collection[edition], 107);
+    const {results} = await pagefind.search('Septuagesima', {filters: {collection: edition}});
+    assert.equal(results.length, 1);
+    assert.equal((await results[0].data()).url, '/tec1928collects/20.html');
+    const search = await readFile('_build_pelican/search.html', 'utf8');
+    const books = await readFile('_build_pelican/collections/index.html', 'utf8');
+    for (const label of ['Occasional Prayers', 'Collects']) {
+        assert.ok(search.includes('>TEC 1928 — ' + label + '</option>'));
+        assert.ok(books.includes('>TEC (1928) — ' + label + '</a>'));
+    }
+});

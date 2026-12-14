@@ -241,7 +241,10 @@ def _sections(key: str, items: list[Page]) -> list[tuple[str, list[Page]]]:
     def heading(item: Page) -> str:
         if key.startswith("parish-"):
             return re.sub(r" \(\d+\)$", "", item.title.split(" — ")[0])
-        return (item.compat_tags or ["Other prayers"])[0]
+        return (
+            item.metadata.get("collection_heading")
+            or (item.compat_tags or ["Other prayers"])[0]
+        )
 
     groups = [(name, list(rows)) for name, rows in groupby(items, heading)]
     if len(groups) > len(items) / 3:

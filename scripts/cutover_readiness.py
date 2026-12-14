@@ -31,6 +31,7 @@ EXPECTED_EXTRA_URLS = {
 }
 EXPECTED_EXTRA_URL_PREFIXES = (
     "/coe1559/",
+    "/tec1928collects/",
     "/tec1979collects-traditional/",
     "/tec1979collects-contemporary/",
 )

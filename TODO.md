@@ -1,18 +1,14 @@
 # TODO
 
-Active items:
-- Let each reader choose which Book of Common Prayer (BCP) supplies the default home page collect and all calendar collects. Save the choice locally on their device across visits. Default to ACNA 2019 and support at least TEC 1979 and TEC 1928 as alternatives.
-- [x] Add 1979 collects ([traditional and contemporary](docs/tec1979.md)).
-- Add 1979 additional prayers (as referenced in the Prayers and Thanksgivings section?: http://justus.anglican.org/resources/bcp/pray&tnx.pdf).
-- Add 1928 collects (http://justus.anglican.org/resources/bcp/1789/Readings1789&1892A.htm).
+## Active items
+
+- [ ] Check the 1979 [Prayers and Thanksgivings](http://justus.anglican.org/resources/bcp/pray&tnx.pdf) for references to additional prayers and add any missing from the collection.
 
 ## Future site improvements
 
-- [x] **[Installed web app improvements](docs/installed-app.md)** — Easier navigation, distraction-free reading, and more responsive touch controls in the home screen app.
-- [x] **Saved prayers** (high priority) — Add a bookmark control beside Copy and Share. Store saved prayers on the device without an account and show a Saved Prayers section on the home page when it has entries.
-- [x] **Offline access** (high priority) — Make prayers available without a connection and refresh stored copies when the device reconnects.
 - [ ] **Editorial notes** (medium priority) — Explain the calendar conventions, language modernization, and source abbreviations on the About page.
-- [x] **Calendar browsing** (medium priority) — Let readers choose a date to find its collect, observances, and related prayers when preparing services.
+- [ ] **TEC 1928 calendar and Collect of the Day** (low priority, optional) — Revisit if reader demand justifies maintaining separate 1928 rules for pre-Lent, Sundays after Trinity, and feast days. Keep the collects available through browsing and search in the meantime.
 
-Reference:
+## Reference
+
 - Migration history and cutover artifacts are maintained under `migration/`.
