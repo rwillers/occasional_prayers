@@ -57,7 +57,7 @@ header { background: var(--band); border-bottom: 1px solid var(--rule); }
 }
 .mast nav a { color: var(--ink); min-height: 44px; }
 .mast a:hover, .directory a:hover, .mast [aria-current], #recent button:hover { text-decoration: underline; text-decoration-thickness: 1px; }
-.mast .wordmark { font: 560 29px var(--book); letter-spacing: -.03em; margin-right: auto; gap: 11px; padding-top: 5px; }
+.mast .wordmark { font: 560 29px/1 var(--book); letter-spacing: -.03em; margin-right: auto; gap: 11px; margin-top: 5px; }
 .wordmark::before, .colophon a::before {
     content: "";
     flex: none;
@@ -66,9 +66,9 @@ header { background: var(--band); border-bottom: 1px solid var(--rule); }
     background: currentColor;
     mask: url("../images/cross.svg") center / contain no-repeat;
 }
-.wordmark::before { width: 36px; height: 36px; margin-top: -6px; }
-nav { gap: 34px; }
-#find { margin-left: 30px; padding-left: 28px; border-left: 1px solid var(--input-border-color); gap: 8px; }
+.wordmark::before { margin-top: -5px; }
+.mast nav { gap: 26px; }
+#find { margin-left: 26px; padding-left: 26px; border-left: 1px solid color-mix(in srgb, var(--ink) 30%, var(--band)); gap: 8px; }
 #menu, #recent button { background: none; border: 0; cursor: pointer; color: var(--wine); }
 #menu { display: none; padding: 0; }
 svg:not(.rule svg, svg[width="0"]) {
@@ -126,7 +126,7 @@ svg:not(.rule svg, svg[width="0"]) {
 .books h3 { font-size: 22px; margin-bottom: 10px; }
 .books a { display: block; padding: 8px 0; line-height: 1.25; }
 #recent button { font: 15px var(--header-font-family); padding: 16px 0; }
-@media (max-width: 800px) {
+@media (max-width: 820px) {
     .mast { min-height: 64px; flex-wrap: wrap; }
     .mast .wordmark { font-size: clamp(19px,5.9vw,26px); gap: 7px; }
     .wordmark::before { width: 29px; height: 29px; }
@@ -134,6 +134,8 @@ svg:not(.rule svg, svg[width="0"]) {
     #find, #menu { display: flex; justify-content: center; align-items: center; width: 42px; height: 44px; }
     #find span, nav { display: none; }
     .mast:has([aria-expanded=true]) nav { display: block; order: 4; width: 100%; padding-bottom: 12px; }
+}
+@media (max-width: 800px) {
     .books { grid-template-columns: 1fr; }
 }
 @media (max-width: 640px) {
