@@ -112,6 +112,10 @@ svg:not(.rule svg, svg[width="0"]) {
 .rule svg { width: 48px; }
 .rule::before, .rule::after { content: ""; flex: 1; height: 1px; background: var(--rule); }
 .directory section:not(.intro) { padding-top: 37px; }
+.directory > .intro ~ section:not([hidden]) ~ section {
+    margin-top: clamp(32px, 3vw, 44px);
+    border-top: 1px solid color-mix(in srgb, var(--gold) 55%, var(--paper));
+}
 .section-title { justify-content: space-between; }
 .directory h2 { font-size: 35px; }
 .section-title a { gap: 8px; font: 500 16px var(--header-font-family); }
