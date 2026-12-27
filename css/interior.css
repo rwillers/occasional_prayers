@@ -149,7 +149,7 @@ footer { padding: 8px 5% 28px; font: 14px/1.45 var(--header-font-family); color:
 footer a, footer a:visited, footer a:active { color: var(--muted); text-decoration: none; text-underline-offset: .22em; }
 footer a:hover { text-decoration: underline; }
 .colophon, .colophon a, .to-top, footer nav { display: flex; align-items: center; justify-content: center; gap: 12px; }
-.colophon a, .colophon a:visited, .colophon a:active { flex-direction: column; font: 500 21px/1 var(--book); color: var(--wine); }
+.colophon a { flex-direction: column; font: 500 21px/1 var(--book); }
 .colophon::before, .colophon::after { content: ''; height: 1px; background: var(--rule); flex: 1; margin: 0 0 33px; }
 footer nav { flex-wrap: wrap; gap: 0 clamp(12px,3vw,26px); }
 footer .to-top { color: var(--wine); width: fit-content; margin: 0 auto 28px; }
